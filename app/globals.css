@@ -1,0 +1,92 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f5f8fc;
+  --panel: rgba(255, 255, 255, 0.9);
+  --panel-strong: rgba(255, 255, 255, 0.97);
+  --line: rgba(148, 163, 184, 0.28);
+  --line-strong: rgba(148, 163, 184, 0.42);
+  --text: #0f172a;
+  --muted: #5b6475;
+  --blue: #2563eb;
+  --blue-soft: #dbeafe;
+  --cyan: #0f766e;
+  --warning: #d97706;
+  --critical: #c2410c;
+  --ok: #059669;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(147, 197, 253, 0.3), transparent 28%),
+    radial-gradient(circle at right center, rgba(226, 232, 240, 0.95), transparent 34%),
+    linear-gradient(180deg, #f9fbfe 0%, #eef4f9 100%);
+  color: var(--text);
+  font-family: Aptos, "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  font-family: inherit;
+  background: #edf3f8;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 22px 40px rgba(15, 23, 42, 0.12) !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  color: #1e293b !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.16);
+}
+
+.leaflet-popup-content {
+  margin: 0;
+}
+
+.control-panel {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.92));
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.metric-chip {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(248, 250, 252, 0.92);
+}

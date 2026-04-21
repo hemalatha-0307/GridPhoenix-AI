@@ -1,0 +1,42 @@
+
+> gridphoenix-ai@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.5.15
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.56.1:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.2s
+ ○ Compiling / ...
+ ✓ Compiled / in 8.6s (1470 modules)
+ GET / 200 in 9685ms
+ GET / 200 in 541ms
+ GET / 200 in 151ms
+ ✓ Compiled in 593ms (698 modules)
+ GET / 200 in 110ms
+ ✓ Compiled in 293ms (698 modules)
+ GET / 200 in 58ms
+ ○ Compiling /_error ...
+ GET / 500 in 8673ms
+ GET / 500 in 36ms
+ GET / 500 in 32ms
+ GET / 500 in 31ms
+ ✓ Compiled /_error in 865ms (385 modules)
+ GET / 500 in 46ms
+ ✓ Compiled in 2.3s (1781 modules)
+ GET / 500 in 2610ms
+ GET / 500 in 418ms
+ ✓ Compiled in 648ms (1781 modules)
+ GET / 200 in 378ms
+ ○ Compiling /grid-topology ...
+ ✓ Compiled /grid-topology in 1316ms (1780 modules)
+ GET /grid-topology 200 in 2235ms
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 590ms (1876 modules)
+ GET / 500 in 1027ms
+ GET / 500 in 138ms
+ GET /grid-topology 200 in 715ms
+ GET / 500 in 295ms
+ GET / 500 in 124ms
+[?25h

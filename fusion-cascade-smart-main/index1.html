@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FUSION CASCADE | Smart Power Distribution</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#21262f",
+                      "surface": "#0b0e14",
+                      "tertiary-dim": "#10b981",
+                      "secondary": "#3b82f6",
+                      "tertiary-container": "#059669",
+                      "on-error": "#490013",
+                      "primary-container": "#1d4ed8",
+                      "tertiary": "#10b981",
+                      "surface-container-lowest": "#000000",
+                      "outline": "#72757d",
+                      "on-secondary-fixed": "#1e3a8a",
+                      "surface-tint": "#3b82f6",
+                      "primary-fixed": "#1d4ed8",
+                      "on-tertiary": "#064e3b",
+                      "secondary-fixed-dim": "#60a5fa",
+                      "secondary-fixed": "#93c5fd",
+                      "secondary-container": "#1e40af",
+                      "outline-variant": "#44484f",
+                      "on-surface": "#f1f3fc",
+                      "surface-container-high": "#1b2028",
+                      "on-tertiary-fixed": "#022c22",
+                      "primary-fixed-dim": "#2563eb",
+                      "on-background": "#f1f3fc",
+                      "tertiary-fixed-dim": "#34d399",
+                      "tertiary-fixed": "#6ee7b7",
+                      "surface-dim": "#0b0e14",
+                      "error-container": "#dc2626",
+                      "on-primary-container": "#1e3a8a",
+                      "inverse-on-surface": "#52555c",
+                      "on-error-container": "#fecaca",
+                      "primary": "#3b82f6",
+                      "on-surface-variant": "#a8abb3",
+                      "on-primary": "#1e3a8a",
+                      "inverse-primary": "#2563eb",
+                      "error": "#ef4444",
+                      "surface-bright": "#272c36",
+                      "background": "#0b0e14",
+                      "error-dim": "#dc2626",
+                      "on-secondary": "#1e3a8a",
+                      "on-primary-fixed-variant": "#1e40af",
+                      "inverse-surface": "#f8f9ff",
+                      "on-secondary-container": "#dbeafe",
+                      "surface-container-low": "#0f141a",
+                      "on-secondary-fixed-variant": "#1e40af",
+                      "on-tertiary-container": "#064e3b",
+                      "surface-container": "#151a21",
+                      "surface-variant": "#21262f",
+                      "primary-dim": "#2563eb",
+                      "secondary-dim": "#1d4ed8",
+                      "on-primary-fixed": "#000000",
+                      "on-tertiary-fixed-variant": "#065f46"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Space Grotesk"],
+                      "body": ["Manrope"],
+                      "label": ["Manrope"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #000000;
+            color: #f1f3fc;
+            overflow-x: hidden;
+        }
+        .glow-primary {
+            box-shadow: 0px 0px 20px rgba(59, 130, 246, 0.4);
+        }
+        .glass-panel {
+            background: rgba(33, 38, 47, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(68, 72, 79, 0.15);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.08) 0%, rgba(0, 0, 0, 1) 70%);
+        }
+        .node-line {
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            height: 1px;
+            opacity: 0.3;
+        }
+        @keyframes dashboard-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes chip-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes live-pulse {
+            0%, 100% { box-shadow: 0 0 0 rgba(59, 130, 246, 0); }
+            50% { box-shadow: 0 0 34px rgba(59, 130, 246, 0.2); }
+        }
+        .dashboard-float {
+            animation: dashboard-float 5s ease-in-out infinite;
+        }
+        .chip-float {
+            animation: chip-float 4s ease-in-out infinite;
+        }
+        .live-pulse {
+            animation: live-pulse 3s ease-in-out infinite;
+        }
+        .overlay-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .overlay-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .drawer-panel {
+            transform: translateX(100%);
+            transition: transform 0.35s ease;
+        }
+        .drawer-panel.open {
+            transform: translateX(0);
+        }
+        .modal-panel {
+            transform: scale(0.95);
+            opacity: 0;
+            transition: transform 0.28s ease, opacity 0.28s ease;
+        }
+        .modal-panel.open {
+            transform: scale(1);
+            opacity: 1;
+        }
+        .step-dot-pulse {
+            animation: live-pulse 2.8s ease-in-out infinite;
+        }
+        .power-grid-animation {
+            animation: power-grid-pulse 4s ease-in-out infinite;
+        }
+        @keyframes power-grid-pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-transparent backdrop-blur-xl">
+<div class="flex justify-between items-center px-8 py-6 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-400 text-3xl" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+<span class="text-2xl font-bold tracking-widest text-white font-headline uppercase">FUSION CASCADE</span>
+</div>
+<div class="hidden md:flex flex-1 justify-center">
+<nav class="flex gap-10 items-center px-6">
+<a class="font-headline tracking-[-0.04em] uppercase text-blue-400 font-bold hover:text-blue-300 transition-all duration-500" href="#manifesto">Overview</a>
+<a class="font-headline tracking-[-0.04em] uppercase text-gray-400 hover:text-blue-300 transition-all duration-500" href="#workflow">Technology</a>
+<a class="font-headline tracking-[-0.04em] uppercase text-gray-400 hover:text-blue-300 transition-all duration-500" href="#infrastructure">Architecture</a>
+<a class="font-headline tracking-[-0.04em] uppercase text-gray-400 hover:text-blue-300 transition-all duration-500" href="#experience">Dashboard</a>
+</nav>
+</div>
+<button aria-label="Open navigation drawer" class="material-symbols-outlined text-blue-400 hover:scale-95 transition-transform" id="menu-toggle" type="button">menu</button>
+</div>
+</header>
+<div class="fixed inset-0 z-[60] transition-opacity duration-300 overlay-hidden" id="menu-overlay">
+<div class="absolute inset-0 bg-black/55 backdrop-blur-sm" id="menu-backdrop"></div>
+<aside class="drawer-panel absolute right-0 top-0 h-full w-[320px] max-w-[85vw] glass-panel border-l border-primary/20 shadow-[0_0_42px_rgba(197,154,255,0.25)] p-8">
+<div class="flex items-center justify-between mb-10">
+<h3 class="font-headline text-xl text-white tracking-[-0.03em]">Navigation</h3>
+<button aria-label="Close navigation drawer" class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors" id="menu-close" type="button">close</button>
+</div>
+<nav class="space-y-5">
+<a class="block font-headline uppercase tracking-[-0.03em] text-on-surface-variant hover:text-primary transition-colors" href="#manifesto">Smart Grid Overview</a>
+<a class="block font-headline uppercase tracking-[-0.03em] text-on-surface-variant hover:text-secondary transition-colors" href="#infrastructure">BESS Technology</a>
+<a class="block font-headline uppercase tracking-[-0.03em] text-on-surface-variant hover:text-primary transition-colors" href="#infrastructure">Power Distribution</a>
+<a class="block font-headline uppercase tracking-[-0.03em] text-on-surface-variant hover:text-secondary transition-colors" href="#workflow">AI Integration</a>
+<a class="block font-headline uppercase tracking-[-0.03em] text-on-surface-variant hover:text-primary transition-colors" href="#experience">Live Dashboard</a>
+<a class="block font-headline uppercase tracking-[-0.03em] text-on-surface-variant hover:text-secondary transition-colors" href="#experience">Contact</a>
+</nav>
+</aside>
+</div>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-20 hero-gradient overflow-hidden" id="manifesto">
+<!-- Animated Power Grid Background -->
+<div class="absolute inset-0 z-0 pointer-events-none opacity-40">
+<div class="absolute top-1/4 left-1/4 w-32 h-32 rounded-full border border-primary/30 flex items-center justify-center animate-pulse">
+<span class="text-[10px] font-label tracking-widest text-primary uppercase">BESS</span>
+</div>
+<div class="absolute top-1/3 right-1/4 w-24 h-24 rounded-full border border-secondary/30 flex items-center justify-center">
+<span class="text-[10px] font-label tracking-widest text-secondary uppercase">GRID</span>
+</div>
+<div class="absolute bottom-1/4 left-1/3 w-40 h-40 rounded-full border border-tertiary/30 flex items-center justify-center">
+<span class="text-[10px] font-label tracking-widest text-tertiary uppercase">AI</span>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-white/5 rounded-full"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-white/10 rounded-full"></div>
+<!-- Power Flow Lines -->
+<div class="absolute top-1/4 left-1/4 w-48 h-px power-grid-animation" style="background: linear-gradient(90deg, transparent, #3b82f6, transparent); transform: rotate(45deg);"></div>
+<div class="absolute top-1/3 right-1/4 w-32 h-px power-grid-animation" style="background: linear-gradient(90deg, transparent, #10b981, transparent); transform: rotate(-30deg); animation-delay: 1s;"></div>
+</div>
+<div class="relative z-10 max-w-5xl mx-auto px-8 text-center">
+<span class="text-primary font-label text-xs tracking-[0.3em] uppercase mb-6 block">Beyond the Echo Chamber</span>
+<h1 class="font-headline text-5xl md:text-8xl font-bold tracking-[-0.04em] text-on-surface mb-8 leading-[0.9]">
+                    Break the <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-tertiary to-secondary">Bubble.</span><br/>
+                    Discover Beyond Algorithms.
+                </h1>
+<p class="text-on-surface-variant text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                    Escape the repetitive loops of predictive feeds. AURA utilizes ML Intent Engines to detect stagnation and inject fresh perspectives into your digital experience.
+                </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-6">
+<button class="px-10 py-5 bg-primary text-on-primary rounded-full font-bold tracking-wide glow-primary hover:scale-105 transition-all duration-300 group" id="get-started-btn" type="button">
+                        Launch Dashboard
+                        <span class="material-symbols-outlined align-middle ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="px-10 py-5 glass-panel text-white rounded-full font-bold tracking-wide hover:bg-surface-container-high transition-all duration-300" id="open-walkthrough" type="button">
+                        Explore Technology
+                    </button>
+</div>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl">expand_more</span>
+</div>
+</section>
+<!-- Scroll Story Section -->
+<section class="py-40 bg-surface-container-lowest" id="workflow">
+<div class="max-w-6xl mx-auto px-8">
+<div class="text-center max-w-4xl mx-auto mb-14">
+<h2 class="font-headline text-4xl md:text-5xl font-bold text-on-surface mb-6" style="text-shadow: 0 0 24px rgba(197, 154, 255, 0.35);">Adaptive Discovery Intelligence Workflow</h2>
+<p class="text-on-surface-variant text-base md:text-lg leading-relaxed">AURA continuously captures user state signals, predicts the optimal discovery strategy through reinforcement learning, and improves recommendations using real-time feedback loops.</p>
+<div class="w-32 h-px mx-auto mt-6 bg-gradient-to-r from-primary/10 via-primary/70 to-secondary/40 shadow-[0_0_14px_rgba(0,207,252,0.18)]"></div>
+</div>
+<div class="grid md:grid-cols-2 gap-24 items-center">
+<div class="space-y-32 relative">
+<div class="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-tertiary to-transparent opacity-20"></div>
+<div class="relative pl-12 group">
+<div class="absolute left-2.5 top-0 w-3 h-3 rounded-full bg-primary glow-primary -translate-x-1/2"></div>
+<span class="text-primary font-label text-[10px] tracking-widest uppercase mb-2 block">Phase 01</span>
+<h3 class="font-headline text-2xl text-on-surface mb-4">State Signal Intake</h3>
+<p class="text-on-surface-variant leading-relaxed">The feed begins to tighten. You see the same concepts mirrored back at you, reinforcing existing biases without offering new paths.</p>
+</div>
+<div class="relative pl-12 group">
+<div class="absolute left-2.5 top-0 w-3 h-3 rounded-full bg-tertiary glow-primary -translate-x-1/2"></div>
+<span class="text-tertiary font-label text-[10px] tracking-widest uppercase mb-2 block">Phase 02</span>
+<h3 class="font-headline text-2xl text-on-surface mb-4">Policy Inference</h3>
+<p class="text-on-surface-variant leading-relaxed">Our Intent Engine identifies the feedback loop. We measure the entropy of your content consumption in real-time.</p>
+</div>
+<div class="relative pl-12 group">
+<div class="absolute left-2.5 top-0 w-3 h-3 rounded-full bg-secondary glow-primary -translate-x-1/2"></div>
+<span class="text-secondary font-label text-[10px] tracking-widest uppercase mb-2 block">Phase 03</span>
+<h3 class="font-headline text-2xl text-on-surface mb-4">Feedback Reinforcement</h3>
+<p class="text-on-surface-variant leading-relaxed">The bubble burst. AURA injects "Seed Clusters"—curated entry points to new domains, expanding your digital horizon.</p>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square glass-panel rounded-3xl overflow-hidden relative group">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-1000" data-alt="Abstract visualization of a breaking digital sphere with neon pink and purple shards floating in dark infinite space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDryaJM_kdxaCgeSmKNCmgRJxN-vT-HKgkp48WGIiuMvlFHKnnHC_d5VPUcSqPJ5WNhE98BcKqbSXsxV6WTbqCFoQSDdwEKRuh1pluL8npBpIMpG9qVyUIVegO7Wv7ix_otw7WdviDusgayeT0JHlYF65rU_y4KjR6mdx0gyxhPAwHNo-2UhxsqhT3xC_OGyx93Yw8SdlHInhJvPMaahxlT-texdy4yL9LNrR9rKLu3SrQ5aHDIN5GjDNYiNOmV2gJSp0xX7ia-RoE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8">
+<div class="px-4 py-2 glass-panel rounded-full inline-block mb-4">
+<span class="text-secondary text-xs font-bold uppercase tracking-widest">Live Detection</span>
+</div>
+<h4 class="text-2xl font-headline font-bold text-white">Stagnation Alert: 84%</h4>
+</div>
+</div>
+<!-- Floating Element -->
+<div class="absolute -top-12 -right-12 glass-panel p-6 rounded-2xl hidden lg:block shadow-2xl">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">New Domain Found</p>
+<p class="font-bold text-white">Ethical Tech Ethics</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works (Diagram) -->
+<section class="py-40 bg-surface" id="infrastructure">
+<div class="max-w-6xl mx-auto px-8 text-center mb-24">
+<span class="text-tertiary font-label text-xs tracking-[0.3em] uppercase mb-4 block">The Infrastructure</span>
+<h2 class="font-headline text-4xl md:text-5xl font-bold text-on-surface mb-6">Reinforcement Learning Recommendation Engine</h2>
+<p class="text-on-surface-variant text-base md:text-lg leading-relaxed max-w-4xl mx-auto mb-6">Powered by a DQN-based policy network, real-time state scoring, and explainable graph intelligence.</p>
+<div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+</div>
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+<!-- Connection Lines (Hidden on Mobile) -->
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-px bg-white/5 -z-0"></div>
+<div class="glass-panel p-10 rounded-[2rem] relative z-10 hover:border-primary/50 transition-colors">
+<div class="w-16 h-16 bg-surface-container-high border border-outline-variant/30 rounded-2xl flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-primary text-3xl">account_tree</span>
+</div>
+<h4 class="font-headline text-xl font-bold mb-4">DQN Policy Network</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Processes a 10-feature state vector including engagement, novelty, exploration preference, and bubble risk to generate optimal discovery actions.</p>
+</div>
+<div class="glass-panel p-10 rounded-[2rem] relative z-10 border-tertiary/20 scale-105 shadow-2xl shadow-tertiary/5">
+<div class="w-16 h-16 bg-surface-container-high border border-tertiary/30 rounded-2xl flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-tertiary text-3xl">cycle</span>
+</div>
+<h4 class="font-headline text-xl font-bold mb-4">Feedback Learning Loop</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Every interaction is captured and fed back into the reinforcement policy, continuously improving discovery quality over time.</p>
+</div>
+<div class="glass-panel p-10 rounded-[2rem] relative z-10 hover:border-secondary/50 transition-colors">
+<div class="w-16 h-16 bg-surface-container-high border border-outline-variant/30 rounded-2xl flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-secondary text-3xl">hub</span>
+</div>
+<h4 class="font-headline text-xl font-bold mb-4">Explainability Graph Engine</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Path-based graph reasoning explains why content appears through user-topic-creator-content relationships and historical interactions.</p>
+</div>
+</div>
+</section>
+<!-- Product Preview Section -->
+<section class="py-40 bg-surface-container-low overflow-hidden" id="experience">
+<div class="max-w-6xl mx-auto px-8 grid lg:grid-cols-2 gap-20 items-center">
+<div>
+<h2 class="font-headline text-4xl md:text-5xl font-bold text-on-surface mb-4 leading-tight">Real-Time Discovery Intelligence</h2>
+<p class="text-on-surface-variant text-sm md:text-base mb-8">Live reinforcement scoring, graph explainability, and adaptive feed diversification working together.</p>
+<div class="space-y-8">
+<div class="flex items-start gap-6">
+<span class="material-symbols-outlined text-secondary mt-1">verified_user</span>
+<div>
+<h5 class="text-white font-bold mb-2">Diversity Scoring</h5>
+<p class="text-on-surface-variant text-sm">Measure how varied your information diet is with real-time analytics.</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<span class="material-symbols-outlined text-tertiary mt-1">layers</span>
+<div>
+<h5 class="text-white font-bold mb-2">Layered Navigation</h5>
+<p class="text-on-surface-variant text-sm">Switch between "Echo Mode" and "Explorer Mode" with a single gesture.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="relative z-20 max-w-md ml-auto dashboard-float">
+<div class="glass-panel rounded-3xl p-7 shadow-2xl border-primary/20 live-pulse">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-headline text-white text-xl font-bold">AURA Ops Dashboard</h4>
+<span class="px-3 py-1 rounded-full text-[10px] tracking-widest uppercase bg-secondary/20 text-secondary border border-secondary/30">Realtime</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between py-2 border-b border-white/10">
+<span class="text-on-surface-variant text-sm">Policy Action:</span>
+<span class="font-headline text-sm text-white">Diversify Feed</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-white/10">
+<span class="text-on-surface-variant text-sm">Confidence:</span>
+<span class="font-headline text-lg text-white">91%</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-white/10">
+<span class="text-on-surface-variant text-sm">Bubble Risk:</span>
+<span class="font-headline text-lg text-white">24%</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-white/10">
+<span class="text-on-surface-variant text-sm">Novelty Score:</span>
+<span class="font-headline text-lg text-white">78%</span>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="text-on-surface-variant text-sm">Graph Path Depth:</span>
+<span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-primary/20 text-primary border border-primary/30">4</span>
+</div>
+</div>
+<div class="mt-7 flex flex-wrap gap-3">
+<div class="chip-float px-3 py-1.5 rounded-full bg-primary/15 text-primary border border-primary/35 text-xs shadow-[0_0_20px_rgba(197,154,255,0.25)]">/api/discovery/recommend</div>
+<div class="chip-float px-3 py-1.5 rounded-full bg-secondary/15 text-secondary border border-secondary/35 text-xs shadow-[0_0_20px_rgba(0,207,252,0.25)]" style="animation-delay: 0.5s;">/api/discovery/feedback</div>
+<div class="chip-float px-3 py-1.5 rounded-full bg-primary/15 text-primary border border-primary/35 text-xs shadow-[0_0_20px_rgba(197,154,255,0.25)]" style="animation-delay: 1s;">/api/graph/explain</div>
+</div>
+</div>
+<div class="absolute -inset-6 -z-10 bg-gradient-to-r from-primary/10 via-transparent to-secondary/10 blur-3xl rounded-[2rem]"></div>
+</div>
+</div>
+</section>
+<!-- Impact Metrics -->
+<section class="py-20 bg-black">
+<div class="max-w-6xl mx-auto px-8">
+<div class="grid md:grid-cols-3 gap-6">
+<div class="glass-panel rounded-2xl p-10 text-center border-primary/20 shadow-[0_0_28px_rgba(197,154,255,0.15)]">
+<div class="text-5xl font-headline font-black text-transparent bg-clip-text bg-gradient-to-b from-primary to-on-primary-container mb-3">72%</div>
+<p class="font-label tracking-[0.16em] uppercase text-on-surface-variant text-xs">Reduced Feed Fatigue</p>
+</div>
+<div class="glass-panel rounded-2xl p-10 text-center border-secondary/20 shadow-[0_0_28px_rgba(0,207,252,0.15)]">
+<div class="text-5xl font-headline font-black text-transparent bg-clip-text bg-gradient-to-b from-secondary to-secondary-container mb-3">88%</div>
+<p class="font-label tracking-[0.16em] uppercase text-on-surface-variant text-xs">Discovery Diversity Index</p>
+</div>
+<div class="glass-panel rounded-2xl p-10 text-center border-tertiary/20 shadow-[0_0_28px_rgba(255,89,227,0.15)]">
+<div class="text-5xl font-headline font-black text-transparent bg-clip-text bg-gradient-to-b from-tertiary to-tertiary-fixed mb-3">91%</div>
+<p class="font-label tracking-[0.16em] uppercase text-on-surface-variant text-xs">Policy Confidence</p>
+</div>
+</div>
+</div>
+</section>
+<div class="fixed inset-0 z-[70] transition-opacity duration-300 overlay-hidden" id="walkthrough-overlay">
+<div class="absolute inset-0 bg-black/65 backdrop-blur-sm" id="walkthrough-backdrop"></div>
+<div class="relative z-10 min-h-full flex items-center justify-center px-6 py-10">
+<div class="modal-panel w-full max-w-3xl glass-panel rounded-3xl border border-primary/25 shadow-[0_0_55px_rgba(0,207,252,0.16)] p-8 md:p-10" id="walkthrough-modal">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline text-3xl text-white tracking-[-0.03em]">How AURA Works</h3>
+<button aria-label="Close walkthrough" class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors" id="walkthrough-close" type="button">close</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined step-dot-pulse text-primary text-2xl mt-0.5">sensors</span>
+<div class="flex-1 border-b border-white/10 pb-4">
+<p class="font-label text-on-surface-variant text-xs tracking-[0.2em] uppercase mb-1">Step 01</p>
+<p class="text-white">User engagement signals captured</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined step-dot-pulse text-secondary text-2xl mt-0.5" style="animation-delay: 0.4s;">model_training</span>
+<div class="flex-1 border-b border-white/10 pb-4">
+<p class="font-label text-on-surface-variant text-xs tracking-[0.2em] uppercase mb-1">Step 02</p>
+<p class="text-white">RL policy predicts optimal action</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined step-dot-pulse text-primary text-2xl mt-0.5" style="animation-delay: 0.8s;">account_tree</span>
+<div class="flex-1 border-b border-white/10 pb-4">
+<p class="font-label text-on-surface-variant text-xs tracking-[0.2em] uppercase mb-1">Step 03</p>
+<p class="text-white">Graph layer explains recommendation</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined step-dot-pulse text-secondary text-2xl mt-0.5" style="animation-delay: 1.2s;">autorenew</span>
+<div class="flex-1">
+<p class="font-label text-on-surface-variant text-xs tracking-[0.2em] uppercase mb-1">Step 04</p>
+<p class="text-white">Feedback loop improves next action</p>
+</div>
+</div>
+</div>
+<div class="mt-8 flex flex-wrap gap-3">
+<span class="chip-float px-3 py-1.5 rounded-full bg-primary/15 text-primary border border-primary/35 text-xs shadow-[0_0_20px_rgba(197,154,255,0.25)]">/api/discovery/recommend</span>
+<span class="chip-float px-3 py-1.5 rounded-full bg-secondary/15 text-secondary border border-secondary/35 text-xs shadow-[0_0_20px_rgba(0,207,252,0.25)]" style="animation-delay: 0.5s;">/api/discovery/feedback</span>
+<span class="chip-float px-3 py-1.5 rounded-full bg-primary/15 text-primary border border-primary/35 text-xs shadow-[0_0_20px_rgba(197,154,255,0.25)]" style="animation-delay: 1s;">/api/graph/explain</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Final CTA -->
+<section class="py-40 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-black via-[#0b0e14] to-[#1a0033]"></div>
+<div class="relative z-10 max-w-4xl mx-auto px-8 text-center">
+<h2 class="font-headline text-5xl md:text-7xl font-bold text-white mb-10 leading-tight">Ready to explore <br/>beyond your feed?</h2>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+<button class="w-full sm:w-auto px-12 py-6 bg-white text-black rounded-full font-black text-lg hover:bg-primary transition-all duration-300" onclick="window.location.href='http://localhost:5173/'">
+                        Launch Dashboard
+                    </button>
+<button class="w-full sm:w-auto px-12 py-6 glass-panel text-white rounded-full font-bold text-lg hover:border-white/40 transition-all duration-300">
+                        Learn More
+                    </button>
+</div>
+<p class="mt-12 text-on-surface-variant/60 text-sm font-label uppercase tracking-widest">Early access available via invite only.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-black w-full border-t border-white/10">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-20 w-full gap-8 max-w-screen-2xl mx-auto">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="text-lg font-black text-white font-headline tracking-widest uppercase">AURA</span>
+<p class="font-['Manrope'] font-light tracking-[0.1em] text-[12px] uppercase text-gray-500">© 2024 AURA. Ethereal Storytelling.</p>
+</div>
+<div class="flex gap-10 items-center">
+<a class="font-['Manrope'] font-light tracking-[0.1em] text-[12px] uppercase text-gray-500 hover:text-violet-400 hover:tracking-[0.2em] transition-all duration-700" href="#">Manifesto</a>
+<a class="font-['Manrope'] font-light tracking-[0.1em] text-[12px] uppercase text-gray-500 hover:text-violet-400 hover:tracking-[0.2em] transition-all duration-700" href="#">Technology</a>
+<a class="font-['Manrope'] font-light tracking-[0.1em] text-[12px] uppercase text-gray-500 hover:text-violet-400 hover:tracking-[0.2em] transition-all duration-700" href="#">Gallery</a>
+<a class="font-['Manrope'] font-light tracking-[0.1em] text-[12px] uppercase text-gray-500 hover:text-violet-400 hover:tracking-[0.2em] transition-all duration-700" href="#">Contact</a>
+</div>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-gray-500 hover:text-white cursor-pointer transition-colors">public</span>
+<span class="material-symbols-outlined text-gray-500 hover:text-white cursor-pointer transition-colors">share</span>
+</div>
+</div>
+</footer>
+<script>
+  (function () {
+    const getStartedButton = document.getElementById('get-started-btn');
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const menuOverlay = document.getElementById('menu-overlay');
+    const menuPanel = menuOverlay ? menuOverlay.querySelector('.drawer-panel') : null;
+    const menuBackdrop = document.getElementById('menu-backdrop');
+    const menuLinks = menuOverlay ? menuOverlay.querySelectorAll('a[href^="#"]') : [];
+
+    const walkthroughTrigger = document.getElementById('open-walkthrough');
+    const walkthroughOverlay = document.getElementById('walkthrough-overlay');
+    const walkthroughModal = document.getElementById('walkthrough-modal');
+    const walkthroughClose = document.getElementById('walkthrough-close');
+    const walkthroughBackdrop = document.getElementById('walkthrough-backdrop');
+
+    function useNavigate() {
+      return function navigate(path) {
+        if (path === '/dashboard' || path === '/explore') {
+          // Navigate to the dashboard running on localhost:5173
+          try {
+            window.location.href = 'http://localhost:5173/';
+          } catch (error) {
+            // Fallback if localhost:5173 is not available
+            alert('Dashboard server is not running. Please start the development server first.');
+            console.error('Navigation error:', error);
+          }
+          return;
+        }
+        if (window.location.protocol === 'file:' && path === '/explore') {
+          window.location.href = './explore/index.html';
+          return;
+        }
+        window.location.href = path;
+      };
+    }
+    const navigate = useNavigate();
+
+    function openMenu() {
+      if (!menuOverlay || !menuPanel) return;
+      menuOverlay.classList.remove('overlay-hidden');
+      menuOverlay.classList.add('overlay-visible');
+      requestAnimationFrame(() => menuPanel.classList.add('open'));
+    }
+
+    function closeMenu() {
+      if (!menuOverlay || !menuPanel) return;
+      menuPanel.classList.remove('open');
+      setTimeout(() => {
+        menuOverlay.classList.add('overlay-hidden');
+        menuOverlay.classList.remove('overlay-visible');
+      }, 300);
+    }
+
+    function openWalkthrough() {
+      if (!walkthroughOverlay || !walkthroughModal) return;
+      walkthroughOverlay.classList.remove('overlay-hidden');
+      walkthroughOverlay.classList.add('overlay-visible');
+      requestAnimationFrame(() => walkthroughModal.classList.add('open'));
+    }
+
+    function closeWalkthrough() {
+      if (!walkthroughOverlay || !walkthroughModal) return;
+      walkthroughModal.classList.remove('open');
+      setTimeout(() => {
+        walkthroughOverlay.classList.add('overlay-hidden');
+        walkthroughOverlay.classList.remove('overlay-visible');
+      }, 260);
+    }
+
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = menuOverlay && menuOverlay.classList.contains('overlay-visible');
+        if (isOpen) closeMenu();
+        else openMenu();
+      });
+    }
+    if (menuClose) menuClose.addEventListener('click', closeMenu);
+    if (menuBackdrop) menuBackdrop.addEventListener('click', closeMenu);
+    menuLinks.forEach((link) => link.addEventListener('click', closeMenu));
+
+    if (walkthroughTrigger) walkthroughTrigger.addEventListener('click', openWalkthrough);
+    if (walkthroughClose) walkthroughClose.addEventListener('click', closeWalkthrough);
+    if (walkthroughBackdrop) walkthroughBackdrop.addEventListener('click', closeWalkthrough);
+    if (getStartedButton) {
+      getStartedButton.addEventListener('click', () => {
+        navigate('/dashboard');
+      });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMenu();
+        closeWalkthrough();
+      }
+    });
+  })();
+</script>
+</body></html>

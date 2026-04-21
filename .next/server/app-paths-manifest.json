@@ -1,0 +1,6 @@
+{
+  "/api/grid-topology/route": "app/api/grid-topology/route.js",
+  "/page": "app/page.js",
+  "/grid-topology/page": "app/grid-topology/page.js",
+  "/power-intelligence/page": "app/power-intelligence/page.js"
+}

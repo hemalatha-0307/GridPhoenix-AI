@@ -1,0 +1,4771 @@
+{
+  "zone": {
+    "zone_id": "recovery-zone-a",
+    "zone_name": "Recovery Zone A - Industrial Residential Cluster",
+    "center": [
+      12.97282,
+      77.64472
+    ],
+    "bounds": [
+      [
+        12.97095,
+        77.64015
+      ],
+      [
+        12.97495,
+        77.64805
+      ]
+    ],
+    "default_zoom": 16.45,
+    "min_zoom": 15.9,
+    "max_zoom": 18.5
+  },
+  "generatedAtUtc": "2026-04-20T20:39:40.156Z",
+  "systemStatus": "Stable",
+  "averageFrequencyHz": 49.99,
+  "stripMetrics": [
+    {
+      "label": "Total Nodes",
+      "value": "77"
+    },
+    {
+      "label": "Critical Assets",
+      "value": "7"
+    },
+    {
+      "label": "Alternate Paths",
+      "value": "3"
+    },
+    {
+      "label": "Dependency Risk",
+      "value": "High"
+    },
+    {
+      "label": "Topology Stability",
+      "value": "93%"
+    }
+  ],
+  "defaultSelectedNodeId": "TR-04",
+  "highlightedRouteId": "path-a",
+  "nodes": [
+    {
+      "id": "BESS-01",
+      "type": "bess",
+      "name": "Zone A Black Start BESS",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "West Feeder Yard",
+      "position": [
+        12.97482,
+        77.64028
+      ],
+      "tier": 1,
+      "status": "online",
+      "criticalTag": "Black Start Source",
+      "metrics": {
+        "capacityKva": 12000,
+        "currentLoadKw": 720,
+        "voltageKv": 11,
+        "currentAmp": 38,
+        "frequencyHz": 50,
+        "loadPercentage": 6,
+        "healthScore": 96,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 30,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-01",
+          "SS-02"
+        ],
+        "connectedSubstations": [
+          "SS-01",
+          "SS-02"
+        ]
+      },
+      "diagnostics": {
+        "battery_capacity_kWh": 12000,
+        "current_charge_percent": 82,
+        "discharge_rate_kW": 720,
+        "backup_duration_h": 13.7,
+        "connected_substations": [
+          "SS-01",
+          "SS-02"
+        ]
+      }
+    },
+    {
+      "id": "PP-01",
+      "type": "powerPlant",
+      "name": "Main Power Plant",
+      "zone": "Recovery Zone A",
+      "location": "Plant Approach East",
+      "position": [
+        12.97098,
+        77.64778
+      ],
+      "tier": 1,
+      "status": "standby",
+      "criticalTag": "Restoration Target",
+      "metrics": {
+        "capacityKva": 42000,
+        "currentLoadKw": 2800,
+        "voltageKv": 66,
+        "currentAmp": 5,
+        "frequencyHz": 49.94,
+        "loadPercentage": 6.67,
+        "healthScore": 88,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 9,
+        "riskStatus": "Medium"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-03",
+          "SS-04"
+        ],
+        "connectedSubstations": [
+          "SS-03",
+          "SS-04"
+        ]
+      },
+      "diagnostics": {
+        "generation_capacity_MW": 42,
+        "active_output_MW": 0.6,
+        "load_demand_MW": 2.8,
+        "restoration_priority": 1
+      }
+    },
+    {
+      "id": "SS-01",
+      "type": "substation",
+      "name": "West Switching Substation",
+      "zone": "Recovery Zone A",
+      "location": "West Feeder Road",
+      "position": [
+        12.97428,
+        77.64148
+      ],
+      "tier": 1,
+      "status": "online",
+      "criticalTag": "Switching Backbone",
+      "metrics": {
+        "capacityKva": 5000,
+        "currentLoadKw": 171.4,
+        "voltageKv": 11,
+        "currentAmp": 9,
+        "frequencyHz": 49.99,
+        "loadPercentage": 3.43,
+        "healthScore": 93,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 18,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "Feeder 1",
+          "Feeder 2"
+        ],
+        "connectedSubstations": []
+      },
+      "diagnostics": {
+        "transformer_count": 4,
+        "incoming_load_kW": 175.69,
+        "outgoing_load_kW": 171.4,
+        "backup_feeder_count": 2,
+        "overload_status": false
+      }
+    },
+    {
+      "id": "SS-02",
+      "type": "substation",
+      "name": "North Recovery Substation",
+      "zone": "Recovery Zone A",
+      "location": "Control Lane",
+      "position": [
+        12.97408,
+        77.64442
+      ],
+      "tier": 1,
+      "status": "online",
+      "criticalTag": "Switching Backbone",
+      "metrics": {
+        "capacityKva": 6200,
+        "currentLoadKw": 1551.3,
+        "voltageKv": 11,
+        "currentAmp": 81,
+        "frequencyHz": 49.97,
+        "loadPercentage": 25.02,
+        "healthScore": 95,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 18,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "Feeder 1",
+          "Feeder 2",
+          "Feeder 3"
+        ],
+        "connectedSubstations": []
+      },
+      "diagnostics": {
+        "transformer_count": 5,
+        "incoming_load_kW": 1590.08,
+        "outgoing_load_kW": 1551.3,
+        "backup_feeder_count": 3,
+        "overload_status": false
+      }
+    },
+    {
+      "id": "SS-03",
+      "type": "substation",
+      "name": "South Industrial Substation",
+      "zone": "Recovery Zone A",
+      "location": "Industrial Avenue",
+      "position": [
+        12.97212,
+        77.64592
+      ],
+      "tier": 1,
+      "status": "online",
+      "criticalTag": "Switching Backbone",
+      "metrics": {
+        "capacityKva": 6800,
+        "currentLoadKw": 459.7,
+        "voltageKv": 11,
+        "currentAmp": 24,
+        "frequencyHz": 49.99,
+        "loadPercentage": 6.76,
+        "healthScore": 88,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 18,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "Feeder 1",
+          "Feeder 2"
+        ],
+        "connectedSubstations": []
+      },
+      "diagnostics": {
+        "transformer_count": 2,
+        "incoming_load_kW": 471.19,
+        "outgoing_load_kW": 459.7,
+        "backup_feeder_count": 2,
+        "overload_status": false
+      }
+    },
+    {
+      "id": "SS-04",
+      "type": "substation",
+      "name": "East Transfer Substation",
+      "zone": "Recovery Zone A",
+      "location": "Plant Approach",
+      "position": [
+        12.97132,
+        77.64708
+      ],
+      "tier": 1,
+      "status": "online",
+      "criticalTag": "Switching Backbone",
+      "metrics": {
+        "capacityKva": 5400,
+        "currentLoadKw": 218.4,
+        "voltageKv": 11,
+        "currentAmp": 11,
+        "frequencyHz": 49.99,
+        "loadPercentage": 4.04,
+        "healthScore": 90,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 18,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "Feeder 1",
+          "Feeder 2"
+        ],
+        "connectedSubstations": []
+      },
+      "diagnostics": {
+        "transformer_count": 1,
+        "incoming_load_kW": 223.86,
+        "outgoing_load_kW": 218.4,
+        "backup_feeder_count": 2,
+        "overload_status": false
+      }
+    },
+    {
+      "id": "TR-01",
+      "type": "transformer",
+      "name": "Transformer TR-01",
+      "zone": "Recovery Zone A",
+      "location": "West Feeder Road",
+      "position": [
+        12.97442,
+        77.64092
+      ],
+      "tier": 2,
+      "status": "online",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 500,
+        "currentLoadKw": 8.9,
+        "voltageKv": 11,
+        "currentAmp": 12,
+        "frequencyHz": 50,
+        "loadPercentage": 1.78,
+        "healthScore": 92,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 24,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 5,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-01"
+        ],
+        "connectedSubstations": [
+          "SS-01"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [
+          "HS-01",
+          "HS-02",
+          "HS-03",
+          "HS-04",
+          "HS-05"
+        ],
+        "connected_industries": [],
+        "connected_hospitals": [],
+        "connected_water_systems": [],
+        "connected_control_rooms": [],
+        "backup_paths": [
+          "SS-01"
+        ]
+      }
+    },
+    {
+      "id": "TR-02",
+      "type": "transformer",
+      "name": "Transformer TR-02",
+      "zone": "Recovery Zone A",
+      "location": "Cedar Street",
+      "position": [
+        12.97444,
+        77.64195
+      ],
+      "tier": 2,
+      "status": "online",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 500,
+        "currentLoadKw": 9.8,
+        "voltageKv": 11,
+        "currentAmp": 14,
+        "frequencyHz": 50,
+        "loadPercentage": 1.96,
+        "healthScore": 93,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 20,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 5,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-01",
+          "SS-02"
+        ],
+        "connectedSubstations": [
+          "SS-01"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [
+          "HS-06",
+          "HS-07",
+          "HS-08",
+          "HS-09",
+          "HS-10"
+        ],
+        "connected_industries": [],
+        "connected_hospitals": [],
+        "connected_water_systems": [],
+        "connected_control_rooms": [],
+        "backup_paths": [
+          "SS-01",
+          "SS-02"
+        ]
+      }
+    },
+    {
+      "id": "TR-03",
+      "type": "transformer",
+      "name": "Transformer TR-03",
+      "zone": "Recovery Zone A",
+      "location": "Control Lane",
+      "position": [
+        12.97412,
+        77.64352
+      ],
+      "tier": 2,
+      "status": "online",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 630,
+        "currentLoadKw": 78.9,
+        "voltageKv": 11,
+        "currentAmp": 110,
+        "frequencyHz": 49.99,
+        "loadPercentage": 12.52,
+        "healthScore": 91,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 18,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 5,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 1,
+        "backupPaths": [
+          "SS-02"
+        ],
+        "connectedSubstations": [
+          "SS-02"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [
+          "HS-16",
+          "HS-17",
+          "HS-18",
+          "HS-19",
+          "HS-20"
+        ],
+        "connected_industries": [],
+        "connected_hospitals": [],
+        "connected_water_systems": [],
+        "connected_control_rooms": [
+          "CR-01"
+        ],
+        "backup_paths": [
+          "SS-02"
+        ]
+      }
+    },
+    {
+      "id": "TR-04",
+      "type": "transformer",
+      "name": "Transformer TR-04",
+      "zone": "Recovery Zone A",
+      "location": "Plant Transfer Corridor",
+      "position": [
+        12.97318,
+        77.64672
+      ],
+      "tier": 2,
+      "status": "online",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 800,
+        "currentLoadKw": 430,
+        "voltageKv": 11,
+        "currentAmp": 598,
+        "frequencyHz": 49.95,
+        "loadPercentage": 53.75,
+        "healthScore": 90,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 14,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-02",
+          "SS-04"
+        ],
+        "connectedSubstations": [
+          "SS-02"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [],
+        "connected_industries": [],
+        "connected_hospitals": [],
+        "connected_water_systems": [],
+        "connected_control_rooms": [],
+        "backup_paths": [
+          "SS-02",
+          "SS-04"
+        ]
+      }
+    },
+    {
+      "id": "TR-05",
+      "type": "transformer",
+      "name": "Transformer TR-05",
+      "zone": "Recovery Zone A",
+      "location": "Hospital Avenue",
+      "position": [
+        12.97382,
+        77.64555
+      ],
+      "tier": 2,
+      "status": "online",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 1000,
+        "currentLoadKw": 328.8,
+        "voltageKv": 11,
+        "currentAmp": 457,
+        "frequencyHz": 49.97,
+        "loadPercentage": 32.88,
+        "healthScore": 94,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 26,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 5,
+        "connectedIndustries": 0,
+        "connectedHospitals": 1,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-02",
+          "SS-03"
+        ],
+        "connectedSubstations": [
+          "SS-02"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [
+          "HS-26",
+          "HS-27",
+          "HS-28",
+          "HS-29",
+          "HS-30"
+        ],
+        "connected_industries": [],
+        "connected_hospitals": [
+          "H-01"
+        ],
+        "connected_water_systems": [],
+        "connected_control_rooms": [],
+        "backup_paths": [
+          "SS-02",
+          "SS-03"
+        ]
+      }
+    },
+    {
+      "id": "TR-06",
+      "type": "transformer",
+      "name": "Transformer TR-06",
+      "zone": "Recovery Zone A",
+      "location": "Switchyard Avenue",
+      "position": [
+        12.97288,
+        77.64252
+      ],
+      "tier": 2,
+      "status": "online",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 500,
+        "currentLoadKw": 9.6,
+        "voltageKv": 11,
+        "currentAmp": 13,
+        "frequencyHz": 50,
+        "loadPercentage": 1.92,
+        "healthScore": 90,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 16,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 5,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-01",
+          "SS-02"
+        ],
+        "connectedSubstations": [
+          "SS-01"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [
+          "HS-11",
+          "HS-12",
+          "HS-13",
+          "HS-14",
+          "HS-15"
+        ],
+        "connected_industries": [],
+        "connected_hospitals": [],
+        "connected_water_systems": [],
+        "connected_control_rooms": [],
+        "backup_paths": [
+          "SS-01",
+          "SS-02"
+        ]
+      }
+    },
+    {
+      "id": "TR-07",
+      "type": "transformer",
+      "name": "Transformer TR-07",
+      "zone": "Recovery Zone A",
+      "location": "Waterline Corridor",
+      "position": [
+        12.97206,
+        77.64318
+      ],
+      "tier": 2,
+      "status": "standby",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 630,
+        "currentLoadKw": 143.1,
+        "voltageKv": 11,
+        "currentAmp": 199,
+        "frequencyHz": 49.98,
+        "loadPercentage": 22.71,
+        "healthScore": 82,
+        "voltageStability": "Watch",
+        "surgeRisk": "Elevated",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 7,
+        "riskStatus": "High"
+      },
+      "dependencies": {
+        "connectedHouses": 2,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 1,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-01",
+          "SS-03"
+        ],
+        "connectedSubstations": [
+          "SS-01"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [
+          "HS-46",
+          "HS-47"
+        ],
+        "connected_industries": [],
+        "connected_hospitals": [],
+        "connected_water_systems": [
+          "W-01"
+        ],
+        "connected_control_rooms": [],
+        "backup_paths": [
+          "SS-01",
+          "SS-03"
+        ]
+      }
+    },
+    {
+      "id": "TR-08",
+      "type": "transformer",
+      "name": "Transformer TR-08",
+      "zone": "Recovery Zone A",
+      "location": "Civic Road",
+      "position": [
+        12.97204,
+        77.64482
+      ],
+      "tier": 2,
+      "status": "online",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 800,
+        "currentLoadKw": 290.1,
+        "voltageKv": 11,
+        "currentAmp": 404,
+        "frequencyHz": 49.96,
+        "loadPercentage": 36.26,
+        "healthScore": 89,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 12,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 5,
+        "connectedIndustries": 0,
+        "connectedHospitals": 1,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-02",
+          "SS-03"
+        ],
+        "connectedSubstations": [
+          "SS-03"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [
+          "HS-21",
+          "HS-22",
+          "HS-23",
+          "HS-24",
+          "HS-25"
+        ],
+        "connected_industries": [],
+        "connected_hospitals": [
+          "H-02"
+        ],
+        "connected_water_systems": [],
+        "connected_control_rooms": [],
+        "backup_paths": [
+          "SS-02",
+          "SS-03"
+        ]
+      }
+    },
+    {
+      "id": "TR-09",
+      "type": "transformer",
+      "name": "Transformer TR-09",
+      "zone": "Recovery Zone A",
+      "location": "South Link",
+      "position": [
+        12.97165,
+        77.64592
+      ],
+      "tier": 2,
+      "status": "online",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 1000,
+        "currentLoadKw": 429.4,
+        "voltageKv": 11,
+        "currentAmp": 597,
+        "frequencyHz": 49.96,
+        "loadPercentage": 42.94,
+        "healthScore": 85,
+        "voltageStability": "Watch",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 10,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 3,
+        "connectedIndustries": 1,
+        "connectedHospitals": 1,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-02",
+          "SS-04"
+        ],
+        "connectedSubstations": [
+          "SS-02"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [
+          "HS-48",
+          "HS-49",
+          "HS-50"
+        ],
+        "connected_industries": [
+          "I-01"
+        ],
+        "connected_hospitals": [
+          "H-03"
+        ],
+        "connected_water_systems": [],
+        "connected_control_rooms": [],
+        "backup_paths": [
+          "SS-02",
+          "SS-04"
+        ]
+      }
+    },
+    {
+      "id": "TR-10",
+      "type": "transformer",
+      "name": "Transformer TR-10",
+      "zone": "Recovery Zone A",
+      "location": "Plant Approach",
+      "position": [
+        12.97118,
+        77.64742
+      ],
+      "tier": 2,
+      "status": "online",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 800,
+        "currentLoadKw": 218.4,
+        "voltageKv": 11,
+        "currentAmp": 304,
+        "frequencyHz": 49.97,
+        "loadPercentage": 27.3,
+        "healthScore": 87,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 15,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 5,
+        "connectedIndustries": 1,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-04"
+        ],
+        "connectedSubstations": [
+          "SS-04"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [
+          "HS-36",
+          "HS-37",
+          "HS-38",
+          "HS-39",
+          "HS-40"
+        ],
+        "connected_industries": [
+          "I-02"
+        ],
+        "connected_hospitals": [],
+        "connected_water_systems": [],
+        "connected_control_rooms": [],
+        "backup_paths": [
+          "SS-04"
+        ]
+      }
+    },
+    {
+      "id": "TR-11",
+      "type": "transformer",
+      "name": "Transformer TR-11",
+      "zone": "Recovery Zone A",
+      "location": "Industrial Avenue",
+      "position": [
+        12.97255,
+        77.64645
+      ],
+      "tier": 2,
+      "status": "online",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 1000,
+        "currentLoadKw": 169.6,
+        "voltageKv": 11,
+        "currentAmp": 236,
+        "frequencyHz": 49.98,
+        "loadPercentage": 16.96,
+        "healthScore": 86,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 11,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 5,
+        "connectedIndustries": 1,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-03",
+          "SS-04"
+        ],
+        "connectedSubstations": [
+          "SS-03"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [
+          "HS-31",
+          "HS-32",
+          "HS-33",
+          "HS-34",
+          "HS-35"
+        ],
+        "connected_industries": [
+          "I-03"
+        ],
+        "connected_hospitals": [],
+        "connected_water_systems": [],
+        "connected_control_rooms": [],
+        "backup_paths": [
+          "SS-03",
+          "SS-04"
+        ]
+      }
+    },
+    {
+      "id": "TR-12",
+      "type": "transformer",
+      "name": "Transformer TR-12",
+      "zone": "Recovery Zone A",
+      "location": "North Cross",
+      "position": [
+        12.97352,
+        77.64292
+      ],
+      "tier": 2,
+      "status": "standby",
+      "criticalTag": "Distribution Coupling",
+      "metrics": {
+        "capacityKva": 800,
+        "currentLoadKw": 284.2,
+        "voltageKv": 11,
+        "currentAmp": 395,
+        "frequencyHz": 49.96,
+        "loadPercentage": 35.53,
+        "healthScore": 81,
+        "voltageStability": "Watch",
+        "surgeRisk": "Elevated",
+        "faultHistory": "Elevated",
+        "maintenanceDueDays": 6,
+        "riskStatus": "High"
+      },
+      "dependencies": {
+        "connectedHouses": 5,
+        "connectedIndustries": 1,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "SS-01",
+          "SS-02"
+        ],
+        "connectedSubstations": [
+          "SS-02"
+        ]
+      },
+      "diagnostics": {
+        "connected_houses": [
+          "HS-41",
+          "HS-42",
+          "HS-43",
+          "HS-44",
+          "HS-45"
+        ],
+        "connected_industries": [
+          "I-04"
+        ],
+        "connected_hospitals": [],
+        "connected_water_systems": [],
+        "connected_control_rooms": [],
+        "backup_paths": [
+          "SS-01",
+          "SS-02"
+        ]
+      }
+    },
+    {
+      "id": "H-01",
+      "type": "hospital",
+      "name": "North General Hospital",
+      "zone": "Recovery Zone A",
+      "location": "Hospital Avenue North",
+      "position": [
+        12.97376,
+        77.64596
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Critical Medical Load",
+      "metrics": {
+        "capacityKva": 320,
+        "currentLoadKw": 320,
+        "voltageKv": 0.415,
+        "currentAmp": 445,
+        "frequencyHz": 49.99,
+        "loadPercentage": 100,
+        "healthScore": 96,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 12,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-05"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-05"
+      },
+      "diagnostics": {
+        "emergency_priority": 1,
+        "backup_required": true,
+        "connected_transformer": "TR-05"
+      }
+    },
+    {
+      "id": "H-02",
+      "type": "hospital",
+      "name": "Civic Trauma Hospital",
+      "zone": "Recovery Zone A",
+      "location": "Civic Road East",
+      "position": [
+        12.97292,
+        77.64496
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Critical Medical Load",
+      "metrics": {
+        "capacityKva": 280,
+        "currentLoadKw": 280,
+        "voltageKv": 0.415,
+        "currentAmp": 390,
+        "frequencyHz": 49.99,
+        "loadPercentage": 100,
+        "healthScore": 96,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 12,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-08"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-08"
+      },
+      "diagnostics": {
+        "emergency_priority": 1,
+        "backup_required": true,
+        "connected_transformer": "TR-08"
+      }
+    },
+    {
+      "id": "H-03",
+      "type": "hospital",
+      "name": "South Recovery Hospital",
+      "zone": "Recovery Zone A",
+      "location": "South Link",
+      "position": [
+        12.97162,
+        77.64608
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Critical Medical Load",
+      "metrics": {
+        "capacityKva": 240,
+        "currentLoadKw": 240,
+        "voltageKv": 0.415,
+        "currentAmp": 334,
+        "frequencyHz": 49.99,
+        "loadPercentage": 100,
+        "healthScore": 96,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 12,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-09"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-09"
+      },
+      "diagnostics": {
+        "emergency_priority": 2,
+        "backup_required": true,
+        "connected_transformer": "TR-09"
+      }
+    },
+    {
+      "id": "I-01",
+      "type": "industry",
+      "name": "Cold Storage Unit",
+      "zone": "Recovery Zone A",
+      "location": "South Link Industrial Yard",
+      "position": [
+        12.97178,
+        77.64542
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Industrial Load",
+      "metrics": {
+        "capacityKva": 240,
+        "currentLoadKw": 185,
+        "voltageKv": 0.415,
+        "currentAmp": 257,
+        "frequencyHz": 49.97,
+        "loadPercentage": 77.08,
+        "healthScore": 89,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 14,
+        "riskStatus": "Medium"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-09"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-09"
+      },
+      "diagnostics": {
+        "peak_usage_kW": 240,
+        "surge_sensitivity": "Medium",
+        "operational_priority": 3,
+        "connected_transformer": "TR-09"
+      }
+    },
+    {
+      "id": "I-02",
+      "type": "industry",
+      "name": "Machine Works Beta",
+      "zone": "Recovery Zone A",
+      "location": "Plant Approach West",
+      "position": [
+        12.97108,
+        77.64678
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Industrial Load",
+      "metrics": {
+        "capacityKva": 300,
+        "currentLoadKw": 210,
+        "voltageKv": 0.415,
+        "currentAmp": 292,
+        "frequencyHz": 49.97,
+        "loadPercentage": 70,
+        "healthScore": 84,
+        "voltageStability": "Watch",
+        "surgeRisk": "Elevated",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 14,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-10"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-10"
+      },
+      "diagnostics": {
+        "peak_usage_kW": 300,
+        "surge_sensitivity": "High",
+        "operational_priority": 4,
+        "connected_transformer": "TR-10"
+      }
+    },
+    {
+      "id": "I-03",
+      "type": "industry",
+      "name": "Packaging Unit Gamma",
+      "zone": "Recovery Zone A",
+      "location": "Industrial Avenue Central",
+      "position": [
+        12.97248,
+        77.64628
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Industrial Load",
+      "metrics": {
+        "capacityKva": 220,
+        "currentLoadKw": 160,
+        "voltageKv": 0.415,
+        "currentAmp": 223,
+        "frequencyHz": 49.97,
+        "loadPercentage": 72.73,
+        "healthScore": 89,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 14,
+        "riskStatus": "Medium"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-11"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-11"
+      },
+      "diagnostics": {
+        "peak_usage_kW": 220,
+        "surge_sensitivity": "Medium",
+        "operational_priority": 4,
+        "connected_transformer": "TR-11"
+      }
+    },
+    {
+      "id": "I-04",
+      "type": "industry",
+      "name": "Fabrication Line Delta",
+      "zone": "Recovery Zone A",
+      "location": "North Cross Industrial Block",
+      "position": [
+        12.97358,
+        77.64224
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Industrial Load",
+      "metrics": {
+        "capacityKva": 360,
+        "currentLoadKw": 275,
+        "voltageKv": 0.415,
+        "currentAmp": 383,
+        "frequencyHz": 49.97,
+        "loadPercentage": 76.39,
+        "healthScore": 84,
+        "voltageStability": "Watch",
+        "surgeRisk": "Elevated",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 14,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-12"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-12"
+      },
+      "diagnostics": {
+        "peak_usage_kW": 360,
+        "surge_sensitivity": "High",
+        "operational_priority": 5,
+        "connected_transformer": "TR-12"
+      }
+    },
+    {
+      "id": "W-01",
+      "type": "waterSystem",
+      "name": "Zone A Water System",
+      "zone": "Recovery Zone A",
+      "location": "Waterline Corridor",
+      "position": [
+        12.97295,
+        77.64376
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Water Continuity",
+      "metrics": {
+        "capacityKva": 140,
+        "currentLoadKw": 140,
+        "voltageKv": 0.415,
+        "currentAmp": 195,
+        "frequencyHz": 49.98,
+        "loadPercentage": 100,
+        "healthScore": 92,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 13,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-07"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-07"
+      },
+      "diagnostics": {
+        "critical_priority": 2,
+        "backup_required": true,
+        "connected_transformer": "TR-07"
+      }
+    },
+    {
+      "id": "CR-01",
+      "type": "controlRoom",
+      "name": "Recovery Control Room",
+      "zone": "Recovery Zone A",
+      "location": "Control Block",
+      "position": [
+        12.97362,
+        77.64118
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Operations Command",
+      "metrics": {
+        "capacityKva": 70,
+        "currentLoadKw": 70,
+        "voltageKv": 0.415,
+        "currentAmp": 97,
+        "frequencyHz": 49.99,
+        "loadPercentage": 100,
+        "healthScore": 95,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 17,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-03"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-03"
+      },
+      "diagnostics": {
+        "critical_priority": 1,
+        "backup_required": true,
+        "connected_transformer": "TR-03"
+      }
+    },
+    {
+      "id": "HS-01",
+      "type": "house",
+      "name": "HS-01",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "West Feeder Road House 1",
+      "position": [
+        12.974108333333334,
+        77.64098817058031
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.2,
+        "currentLoadKw": 1.6,
+        "voltageKv": 0.23,
+        "currentAmp": 7,
+        "frequencyHz": 49.99,
+        "loadPercentage": 50,
+        "healthScore": 92,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 24,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-01"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-01"
+      }
+    },
+    {
+      "id": "HS-02",
+      "type": "house",
+      "name": "HS-02",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "West Feeder Road House 2",
+      "position": [
+        12.973596666666667,
+        77.64087681405147
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 4.1,
+        "currentLoadKw": 2.3,
+        "voltageKv": 0.23,
+        "currentAmp": 10,
+        "frequencyHz": 49.99,
+        "loadPercentage": 56.1,
+        "healthScore": 92,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 24,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-01"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-01"
+      }
+    },
+    {
+      "id": "HS-03",
+      "type": "house",
+      "name": "HS-03",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "West Feeder Road House 3",
+      "position": [
+        12.973085000000001,
+        77.64100217759984
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.8,
+        "currentLoadKw": 1.4,
+        "voltageKv": 0.23,
+        "currentAmp": 6,
+        "frequencyHz": 49.99,
+        "loadPercentage": 50,
+        "healthScore": 92,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 24,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-01"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-01"
+      }
+    },
+    {
+      "id": "HS-04",
+      "type": "house",
+      "name": "HS-04",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "West Feeder Road House 4",
+      "position": [
+        12.972573333333333,
+        77.64091013604991
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.6,
+        "currentLoadKw": 2.1,
+        "voltageKv": 0.23,
+        "currentAmp": 9,
+        "frequencyHz": 49.99,
+        "loadPercentage": 58.33,
+        "healthScore": 92,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 24,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-01"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-01"
+      },
+      "diagnostics": {
+        "priority_type": "community-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-01"
+      }
+    },
+    {
+      "id": "HS-05",
+      "type": "house",
+      "name": "HS-05",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "West Feeder Road House 5",
+      "position": [
+        12.972061666666667,
+        77.6410241784855
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.9,
+        "currentLoadKw": 1.5,
+        "voltageKv": 0.23,
+        "currentAmp": 7,
+        "frequencyHz": 49.99,
+        "loadPercentage": 51.72,
+        "healthScore": 92,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 24,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-01"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-01"
+      }
+    },
+    {
+      "id": "HS-06",
+      "type": "house",
+      "name": "HS-06",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Cedar Street House 1",
+      "position": [
+        12.974203333333334,
+        77.64178681405147
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.4,
+        "currentLoadKw": 1.8,
+        "voltageKv": 0.23,
+        "currentAmp": 8,
+        "frequencyHz": 49.99,
+        "loadPercentage": 52.94,
+        "healthScore": 93,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 20,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-02"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-02"
+      }
+    },
+    {
+      "id": "HS-07",
+      "type": "house",
+      "name": "HS-07",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Cedar Street House 2",
+      "position": [
+        12.973686666666666,
+        77.64171013604991
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 4.4,
+        "currentLoadKw": 2.7,
+        "voltageKv": 0.23,
+        "currentAmp": 12,
+        "frequencyHz": 49.99,
+        "loadPercentage": 61.36,
+        "healthScore": 93,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 20,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-02"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-02"
+      }
+    },
+    {
+      "id": "HS-08",
+      "type": "house",
+      "name": "HS-08",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Cedar Street House 3",
+      "position": [
+        12.97317,
+        77.64181058830997
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.1,
+        "currentLoadKw": 1.9,
+        "voltageKv": 0.23,
+        "currentAmp": 8,
+        "frequencyHz": 49.99,
+        "loadPercentage": 61.29,
+        "healthScore": 93,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 20,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-02"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-02"
+      }
+    },
+    {
+      "id": "HS-09",
+      "type": "house",
+      "name": "HS-09",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Cedar Street House 4",
+      "position": [
+        12.972653333333334,
+        77.64167521283507
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.6,
+        "currentLoadKw": 1.2,
+        "voltageKv": 0.23,
+        "currentAmp": 5,
+        "frequencyHz": 49.99,
+        "loadPercentage": 46.15,
+        "healthScore": 93,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 20,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-02"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-02"
+      }
+    },
+    {
+      "id": "HS-10",
+      "type": "house",
+      "name": "HS-10",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Cedar Street House 5",
+      "position": [
+        12.972136666666666,
+        77.64181588042221
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.7,
+        "currentLoadKw": 2.2,
+        "voltageKv": 0.23,
+        "currentAmp": 10,
+        "frequencyHz": 49.99,
+        "loadPercentage": 59.46,
+        "healthScore": 93,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 20,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-02"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-02"
+      },
+      "diagnostics": {
+        "priority_type": "community-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-02"
+      }
+    },
+    {
+      "id": "HS-11",
+      "type": "house",
+      "name": "HS-11",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Switchyard Avenue House 1",
+      "position": [
+        12.974258333333335,
+        77.64270217759984
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.8,
+        "currentLoadKw": 2.1,
+        "voltageKv": 0.23,
+        "currentAmp": 9,
+        "frequencyHz": 49.99,
+        "loadPercentage": 55.26,
+        "healthScore": 90,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 16,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-06"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-06"
+      }
+    },
+    {
+      "id": "HS-12",
+      "type": "house",
+      "name": "HS-12",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Switchyard Avenue House 2",
+      "position": [
+        12.973736666666667,
+        77.64260058830996
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 4,
+        "currentLoadKw": 2.4,
+        "voltageKv": 0.23,
+        "currentAmp": 10,
+        "frequencyHz": 49.99,
+        "loadPercentage": 60,
+        "healthScore": 90,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 16,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-06"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-06"
+      }
+    },
+    {
+      "id": "HS-13",
+      "type": "house",
+      "name": "HS-13",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Switchyard Avenue House 3",
+      "position": [
+        12.973215,
+        77.6426967576303
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.7,
+        "currentLoadKw": 1.3,
+        "voltageKv": 0.23,
+        "currentAmp": 6,
+        "frequencyHz": 49.99,
+        "loadPercentage": 48.15,
+        "healthScore": 90,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 16,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-06"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-06"
+      }
+    },
+    {
+      "id": "HS-14",
+      "type": "house",
+      "name": "HS-14",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Switchyard Avenue House 4",
+      "position": [
+        12.972693333333334,
+        77.64260573145836
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.3,
+        "currentLoadKw": 1.8,
+        "voltageKv": 0.23,
+        "currentAmp": 8,
+        "frequencyHz": 49.99,
+        "loadPercentage": 54.55,
+        "healthScore": 90,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 16,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-06"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-06"
+      },
+      "diagnostics": {
+        "priority_type": "community-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-06"
+      }
+    },
+    {
+      "id": "HS-15",
+      "type": "house",
+      "name": "HS-15",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Switchyard Avenue House 5",
+      "position": [
+        12.972171666666668,
+        77.6426919942432
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.5,
+        "currentLoadKw": 2,
+        "voltageKv": 0.23,
+        "currentAmp": 9,
+        "frequencyHz": 49.99,
+        "loadPercentage": 57.14,
+        "healthScore": 90,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 16,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-06"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-06"
+      }
+    },
+    {
+      "id": "HS-16",
+      "type": "house",
+      "name": "HS-16",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Control Lane House 1",
+      "position": [
+        12.974093333333332,
+        77.6436901360499
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.9,
+        "currentLoadKw": 1.4,
+        "voltageKv": 0.23,
+        "currentAmp": 6,
+        "frequencyHz": 49.99,
+        "loadPercentage": 48.28,
+        "healthScore": 91,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 18,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-03"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-03"
+      }
+    },
+    {
+      "id": "HS-17",
+      "type": "house",
+      "name": "HS-17",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Control Lane House 2",
+      "position": [
+        12.973606666666667,
+        77.64354521283506
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.1,
+        "currentLoadKw": 1.7,
+        "voltageKv": 0.23,
+        "currentAmp": 7,
+        "frequencyHz": 49.99,
+        "loadPercentage": 54.84,
+        "healthScore": 91,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 18,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-03"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-03"
+      }
+    },
+    {
+      "id": "HS-18",
+      "type": "house",
+      "name": "HS-18",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Control Lane House 3",
+      "position": [
+        12.97312,
+        77.64368573145836
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.8,
+        "currentLoadKw": 2.1,
+        "voltageKv": 0.23,
+        "currentAmp": 9,
+        "frequencyHz": 49.99,
+        "loadPercentage": 55.26,
+        "healthScore": 91,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 18,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-03"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-03"
+      },
+      "diagnostics": {
+        "priority_type": "community-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-03"
+      }
+    },
+    {
+      "id": "HS-19",
+      "type": "house",
+      "name": "HS-19",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Control Lane House 4",
+      "position": [
+        12.972633333333333,
+        77.64357075806633
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.5,
+        "currentLoadKw": 1.1,
+        "voltageKv": 0.23,
+        "currentAmp": 5,
+        "frequencyHz": 49.99,
+        "loadPercentage": 44,
+        "healthScore": 91,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 18,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-03"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-03"
+      }
+    },
+    {
+      "id": "HS-20",
+      "type": "house",
+      "name": "HS-20",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Control Lane House 5",
+      "position": [
+        12.972146666666667,
+        77.64365674109499
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 4.2,
+        "currentLoadKw": 2.6,
+        "voltageKv": 0.23,
+        "currentAmp": 11,
+        "frequencyHz": 49.99,
+        "loadPercentage": 61.9,
+        "healthScore": 91,
+        "voltageStability": "Good",
+        "surgeRisk": "Low",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 18,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-03"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-03"
+      }
+    },
+    {
+      "id": "HS-21",
+      "type": "house",
+      "name": "HS-21",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Civic Road House 1",
+      "position": [
+        12.97402,
+        77.6446541784855
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3,
+        "currentLoadKw": 1.5,
+        "voltageKv": 0.23,
+        "currentAmp": 7,
+        "frequencyHz": 49.99,
+        "loadPercentage": 50,
+        "healthScore": 89,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 12,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-08"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-08"
+      }
+    },
+    {
+      "id": "HS-22",
+      "type": "house",
+      "name": "HS-22",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Civic Road House 2",
+      "position": [
+        12.973559999999999,
+        77.64453588042223
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.4,
+        "currentLoadKw": 1.9,
+        "voltageKv": 0.23,
+        "currentAmp": 8,
+        "frequencyHz": 49.99,
+        "loadPercentage": 55.88,
+        "healthScore": 89,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 12,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-08"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-08"
+      }
+    },
+    {
+      "id": "HS-23",
+      "type": "house",
+      "name": "HS-23",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Civic Road House 3",
+      "position": [
+        12.973099999999999,
+        77.6446219942432
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 4.5,
+        "currentLoadKw": 2.8,
+        "voltageKv": 0.23,
+        "currentAmp": 12,
+        "frequencyHz": 49.99,
+        "loadPercentage": 62.22,
+        "healthScore": 89,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 12,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-08"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-08"
+      },
+      "diagnostics": {
+        "priority_type": "community-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-08"
+      }
+    },
+    {
+      "id": "HS-24",
+      "type": "house",
+      "name": "HS-24",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Civic Road House 4",
+      "position": [
+        12.97264,
+        77.64450674109499
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.2,
+        "currentLoadKw": 1.7,
+        "voltageKv": 0.23,
+        "currentAmp": 7,
+        "frequencyHz": 49.99,
+        "loadPercentage": 53.13,
+        "healthScore": 89,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 12,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-08"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-08"
+      }
+    },
+    {
+      "id": "HS-25",
+      "type": "house",
+      "name": "HS-25",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Civic Road House 5",
+      "position": [
+        12.97218,
+        77.64463764703501
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.7,
+        "currentLoadKw": 2.2,
+        "voltageKv": 0.23,
+        "currentAmp": 10,
+        "frequencyHz": 49.99,
+        "loadPercentage": 59.46,
+        "healthScore": 89,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 12,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-08"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-08"
+      }
+    },
+    {
+      "id": "HS-26",
+      "type": "house",
+      "name": "HS-26",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Hospital Avenue House 1",
+      "position": [
+        12.973828333333334,
+        77.64554058830997
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.8,
+        "currentLoadKw": 1.3,
+        "voltageKv": 0.23,
+        "currentAmp": 6,
+        "frequencyHz": 49.99,
+        "loadPercentage": 46.43,
+        "healthScore": 94,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 26,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-05"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-05"
+      }
+    },
+    {
+      "id": "HS-27",
+      "type": "house",
+      "name": "HS-27",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Hospital Avenue House 2",
+      "position": [
+        12.973406666666666,
+        77.64543573145836
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.6,
+        "currentLoadKw": 2,
+        "voltageKv": 0.23,
+        "currentAmp": 9,
+        "frequencyHz": 49.99,
+        "loadPercentage": 55.56,
+        "healthScore": 94,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 26,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-05"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-05"
+      },
+      "diagnostics": {
+        "priority_type": "medical-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-05"
+      }
+    },
+    {
+      "id": "HS-28",
+      "type": "house",
+      "name": "HS-28",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Hospital Avenue House 3",
+      "position": [
+        12.972985,
+        77.64555001974495
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.2,
+        "currentLoadKw": 1.6,
+        "voltageKv": 0.23,
+        "currentAmp": 7,
+        "frequencyHz": 49.99,
+        "loadPercentage": 50,
+        "healthScore": 94,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 26,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-05"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-05"
+      }
+    },
+    {
+      "id": "HS-29",
+      "type": "house",
+      "name": "HS-29",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Hospital Avenue House 4",
+      "position": [
+        12.972563333333333,
+        77.64544311156725
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 4,
+        "currentLoadKw": 2.4,
+        "voltageKv": 0.23,
+        "currentAmp": 10,
+        "frequencyHz": 49.99,
+        "loadPercentage": 60,
+        "healthScore": 94,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 26,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-05"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-05"
+      },
+      "diagnostics": {
+        "priority_type": "medical-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-05"
+      }
+    },
+    {
+      "id": "HS-30",
+      "type": "house",
+      "name": "HS-30",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Hospital Avenue House 5",
+      "position": [
+        12.972141666666666,
+        77.64555476063249
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.1,
+        "currentLoadKw": 1.5,
+        "voltageKv": 0.23,
+        "currentAmp": 7,
+        "frequencyHz": 49.99,
+        "loadPercentage": 48.39,
+        "healthScore": 94,
+        "voltageStability": "Excellent",
+        "surgeRisk": "Low",
+        "faultHistory": "Minimal",
+        "maintenanceDueDays": 26,
+        "riskStatus": "Low"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-05"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-05"
+      }
+    },
+    {
+      "id": "HS-31",
+      "type": "house",
+      "name": "HS-31",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Industrial Avenue House 1",
+      "position": [
+        12.973483333333334,
+        77.64642186026802
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.3,
+        "currentLoadKw": 1.7,
+        "voltageKv": 0.23,
+        "currentAmp": 7,
+        "frequencyHz": 49.99,
+        "loadPercentage": 51.52,
+        "healthScore": 86,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 11,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-11"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-11"
+      }
+    },
+    {
+      "id": "HS-32",
+      "type": "house",
+      "name": "HS-32",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Industrial Avenue House 2",
+      "position": [
+        12.973016666666666,
+        77.64630518785287
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 4.2,
+        "currentLoadKw": 2.6,
+        "voltageKv": 0.23,
+        "currentAmp": 11,
+        "frequencyHz": 49.99,
+        "loadPercentage": 61.9,
+        "healthScore": 86,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 11,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-11"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-11"
+      },
+      "diagnostics": {
+        "priority_type": "community-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-11"
+      }
+    },
+    {
+      "id": "HS-33",
+      "type": "house",
+      "name": "HS-33",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Industrial Avenue House 3",
+      "position": [
+        12.97255,
+        77.64641826688722
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.8,
+        "currentLoadKw": 2.1,
+        "voltageKv": 0.23,
+        "currentAmp": 9,
+        "frequencyHz": 49.99,
+        "loadPercentage": 55.26,
+        "healthScore": 86,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 11,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-11"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-11"
+      }
+    },
+    {
+      "id": "HS-34",
+      "type": "house",
+      "name": "HS-34",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Industrial Avenue House 4",
+      "position": [
+        12.972083333333334,
+        77.64631958188423
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.9,
+        "currentLoadKw": 1.4,
+        "voltageKv": 0.23,
+        "currentAmp": 6,
+        "frequencyHz": 49.99,
+        "loadPercentage": 48.28,
+        "healthScore": 86,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 11,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-11"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-11"
+      }
+    },
+    {
+      "id": "HS-35",
+      "type": "house",
+      "name": "HS-35",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Industrial Avenue House 5",
+      "position": [
+        12.971616666666666,
+        77.64644356365338
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.5,
+        "currentLoadKw": 1.8,
+        "voltageKv": 0.23,
+        "currentAmp": 8,
+        "frequencyHz": 49.99,
+        "loadPercentage": 51.43,
+        "healthScore": 86,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 11,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-11"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-11"
+      }
+    },
+    {
+      "id": "HS-36",
+      "type": "house",
+      "name": "HS-36",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Plant Approach House 1",
+      "position": [
+        12.973186666666667,
+        77.64731521283507
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.6,
+        "currentLoadKw": 1.2,
+        "voltageKv": 0.23,
+        "currentAmp": 5,
+        "frequencyHz": 49.99,
+        "loadPercentage": 46.15,
+        "healthScore": 87,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 15,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-10"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-10"
+      }
+    },
+    {
+      "id": "HS-37",
+      "type": "house",
+      "name": "HS-37",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Plant Approach House 2",
+      "position": [
+        12.972753333333333,
+        77.64723075806633
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3,
+        "currentLoadKw": 1.5,
+        "voltageKv": 0.23,
+        "currentAmp": 7,
+        "frequencyHz": 49.99,
+        "loadPercentage": 50,
+        "healthScore": 87,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 15,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-10"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-10"
+      }
+    },
+    {
+      "id": "HS-38",
+      "type": "house",
+      "name": "HS-38",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Plant Approach House 3",
+      "position": [
+        12.97232,
+        77.64735311156724
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 4.1,
+        "currentLoadKw": 2.4,
+        "voltageKv": 0.23,
+        "currentAmp": 10,
+        "frequencyHz": 49.99,
+        "loadPercentage": 58.54,
+        "healthScore": 87,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 15,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-10"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-10"
+      },
+      "diagnostics": {
+        "priority_type": "community-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-10"
+      }
+    },
+    {
+      "id": "HS-39",
+      "type": "house",
+      "name": "HS-39",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Plant Approach House 4",
+      "position": [
+        12.971886666666666,
+        77.64721397146637
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.5,
+        "currentLoadKw": 1.9,
+        "voltageKv": 0.23,
+        "currentAmp": 8,
+        "frequencyHz": 49.99,
+        "loadPercentage": 54.29,
+        "healthScore": 87,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 15,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-10"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-10"
+      }
+    },
+    {
+      "id": "HS-40",
+      "type": "house",
+      "name": "HS-40",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "Plant Approach House 5",
+      "position": [
+        12.971453333333333,
+        77.64732009773678
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.9,
+        "currentLoadKw": 1.4,
+        "voltageKv": 0.23,
+        "currentAmp": 6,
+        "frequencyHz": 49.99,
+        "loadPercentage": 48.28,
+        "healthScore": 87,
+        "voltageStability": "Good",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Low",
+        "maintenanceDueDays": 15,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-10"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-10"
+      }
+    },
+    {
+      "id": "HS-41",
+      "type": "house",
+      "name": "HS-41",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "North Cross House 1",
+      "position": [
+        12.974026757630295,
+        77.64205833333334
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.6,
+        "currentLoadKw": 2,
+        "voltageKv": 0.23,
+        "currentAmp": 9,
+        "frequencyHz": 49.99,
+        "loadPercentage": 55.56,
+        "healthScore": 81,
+        "voltageStability": "Watch",
+        "surgeRisk": "Elevated",
+        "faultHistory": "Elevated",
+        "maintenanceDueDays": 6,
+        "riskStatus": "High"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-12"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-12"
+      },
+      "diagnostics": {
+        "priority_type": "community-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-12"
+      }
+    },
+    {
+      "id": "HS-42",
+      "type": "house",
+      "name": "HS-42",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "North Cross House 2",
+      "position": [
+        12.973940019744935,
+        77.64303666666667
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.1,
+        "currentLoadKw": 1.7,
+        "voltageKv": 0.23,
+        "currentAmp": 7,
+        "frequencyHz": 49.99,
+        "loadPercentage": 54.84,
+        "healthScore": 81,
+        "voltageStability": "Watch",
+        "surgeRisk": "Elevated",
+        "faultHistory": "Elevated",
+        "maintenanceDueDays": 6,
+        "riskStatus": "High"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-12"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-12"
+      }
+    },
+    {
+      "id": "HS-43",
+      "type": "house",
+      "name": "HS-43",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "North Cross House 3",
+      "position": [
+        12.97401587248143,
+        77.644015
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.8,
+        "currentLoadKw": 1.3,
+        "voltageKv": 0.23,
+        "currentAmp": 6,
+        "frequencyHz": 49.99,
+        "loadPercentage": 46.43,
+        "healthScore": 81,
+        "voltageStability": "Watch",
+        "surgeRisk": "Elevated",
+        "faultHistory": "Elevated",
+        "maintenanceDueDays": 6,
+        "riskStatus": "High"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-12"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-12"
+      }
+    },
+    {
+      "id": "HS-44",
+      "type": "house",
+      "name": "HS-44",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "North Cross House 4",
+      "position": [
+        12.973944835577068,
+        77.64499333333333
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.9,
+        "currentLoadKw": 2.3,
+        "voltageKv": 0.23,
+        "currentAmp": 10,
+        "frequencyHz": 49.99,
+        "loadPercentage": 58.97,
+        "healthScore": 81,
+        "voltageStability": "Watch",
+        "surgeRisk": "Elevated",
+        "faultHistory": "Elevated",
+        "maintenanceDueDays": 6,
+        "riskStatus": "High"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-12"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-12"
+      }
+    },
+    {
+      "id": "HS-45",
+      "type": "house",
+      "name": "HS-45",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "North Cross House 5",
+      "position": [
+        12.974017981929508,
+        77.64597166666667
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.3,
+        "currentLoadKw": 1.9,
+        "voltageKv": 0.23,
+        "currentAmp": 8,
+        "frequencyHz": 49.99,
+        "loadPercentage": 57.58,
+        "healthScore": 81,
+        "voltageStability": "Watch",
+        "surgeRisk": "Elevated",
+        "faultHistory": "Elevated",
+        "maintenanceDueDays": 6,
+        "riskStatus": "High"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-12"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-12"
+      },
+      "diagnostics": {
+        "priority_type": "community-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-12"
+      }
+    },
+    {
+      "id": "HS-46",
+      "type": "house",
+      "name": "HS-46",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "South Link House 1",
+      "position": [
+        12.971945880422219,
+        77.64200333333334
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.7,
+        "currentLoadKw": 1.3,
+        "voltageKv": 0.23,
+        "currentAmp": 6,
+        "frequencyHz": 49.99,
+        "loadPercentage": 48.15,
+        "healthScore": 82,
+        "voltageStability": "Watch",
+        "surgeRisk": "Elevated",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 7,
+        "riskStatus": "High"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-07"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-07"
+      }
+    },
+    {
+      "id": "HS-47",
+      "type": "house",
+      "name": "HS-47",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "South Link House 2",
+      "position": [
+        12.971806741094985,
+        77.64298666666666
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.4,
+        "currentLoadKw": 1.8,
+        "voltageKv": 0.23,
+        "currentAmp": 8,
+        "frequencyHz": 49.99,
+        "loadPercentage": 52.94,
+        "healthScore": 82,
+        "voltageStability": "Watch",
+        "surgeRisk": "Elevated",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 7,
+        "riskStatus": "High"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-07"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-07"
+      },
+      "diagnostics": {
+        "priority_type": "community-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-07"
+      }
+    },
+    {
+      "id": "HS-48",
+      "type": "house",
+      "name": "HS-48",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "South Link House 3",
+      "position": [
+        12.971954760632482,
+        77.64397
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.9,
+        "currentLoadKw": 1.4,
+        "voltageKv": 0.23,
+        "currentAmp": 6,
+        "frequencyHz": 49.99,
+        "loadPercentage": 48.28,
+        "healthScore": 85,
+        "voltageStability": "Watch",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 10,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-09"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-09"
+      }
+    },
+    {
+      "id": "HS-49",
+      "type": "house",
+      "name": "HS-49",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "South Link House 4",
+      "position": [
+        12.97181009773679,
+        77.64495333333333
+      ],
+      "tier": 3,
+      "status": "partial",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 3.2,
+        "currentLoadKw": 1.7,
+        "voltageKv": 0.23,
+        "currentAmp": 7,
+        "frequencyHz": 49.99,
+        "loadPercentage": 53.13,
+        "healthScore": 85,
+        "voltageStability": "Watch",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 10,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [
+          "TR-09"
+        ],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-09"
+      },
+      "diagnostics": {
+        "priority_type": "community-support",
+        "voltage_requirement_V": 230,
+        "backup_required": true,
+        "connected_transformer": "TR-09"
+      }
+    },
+    {
+      "id": "HS-50",
+      "type": "house",
+      "name": "HS-50",
+      "zone": "Recovery Zone A - Industrial Residential Cluster",
+      "location": "South Link House 5",
+      "position": [
+        12.971940247497075,
+        77.64593666666666
+      ],
+      "tier": 3,
+      "status": "energized",
+      "criticalTag": "Residential Load",
+      "metrics": {
+        "capacityKva": 2.8,
+        "currentLoadKw": 1.3,
+        "voltageKv": 0.23,
+        "currentAmp": 6,
+        "frequencyHz": 49.99,
+        "loadPercentage": 46.43,
+        "healthScore": 85,
+        "voltageStability": "Watch",
+        "surgeRisk": "Moderate",
+        "faultHistory": "Moderate",
+        "maintenanceDueDays": 10,
+        "riskStatus": "Elevated"
+      },
+      "dependencies": {
+        "connectedHouses": 0,
+        "connectedIndustries": 0,
+        "connectedHospitals": 0,
+        "connectedWaterSystems": 0,
+        "connectedControlRooms": 0,
+        "backupPaths": [],
+        "connectedSubstations": [],
+        "connectedTransformer": "TR-09"
+      },
+      "diagnostics": {
+        "priority_type": "residential",
+        "voltage_requirement_V": 230,
+        "backup_required": false,
+        "connected_transformer": "TR-09"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "L-01",
+      "sourceId": "BESS-01",
+      "targetId": "SS-01",
+      "tier": 1,
+      "lengthKm": 0.62,
+      "voltageKv": 11,
+      "lineHealthScore": 94,
+      "surgeProbability": 0.08,
+      "backupCapable": true,
+      "status": "healthy"
+    },
+    {
+      "id": "L-02",
+      "sourceId": "BESS-01",
+      "targetId": "SS-02",
+      "tier": 1,
+      "lengthKm": 0.95,
+      "voltageKv": 11,
+      "lineHealthScore": 97,
+      "surgeProbability": 0.05,
+      "backupCapable": true,
+      "status": "healthy"
+    },
+    {
+      "id": "L-03",
+      "sourceId": "SS-01",
+      "targetId": "SS-02",
+      "tier": 1,
+      "lengthKm": 0.88,
+      "voltageKv": 11,
+      "lineHealthScore": 95,
+      "surgeProbability": 0.06,
+      "backupCapable": true,
+      "status": "healthy"
+    },
+    {
+      "id": "L-04",
+      "sourceId": "SS-01",
+      "targetId": "SS-03",
+      "tier": 1,
+      "lengthKm": 1.42,
+      "voltageKv": 11,
+      "lineHealthScore": 87,
+      "surgeProbability": 0.14,
+      "backupCapable": true,
+      "status": "watch"
+    },
+    {
+      "id": "L-05",
+      "sourceId": "SS-02",
+      "targetId": "SS-03",
+      "tier": 1,
+      "lengthKm": 1.05,
+      "voltageKv": 11,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.08,
+      "backupCapable": true,
+      "status": "healthy"
+    },
+    {
+      "id": "L-06",
+      "sourceId": "SS-02",
+      "targetId": "SS-04",
+      "tier": 1,
+      "lengthKm": 1.36,
+      "voltageKv": 11,
+      "lineHealthScore": 91,
+      "surgeProbability": 0.09,
+      "backupCapable": true,
+      "status": "watch"
+    },
+    {
+      "id": "L-07",
+      "sourceId": "SS-03",
+      "targetId": "SS-04",
+      "tier": 1,
+      "lengthKm": 0.92,
+      "voltageKv": 11,
+      "lineHealthScore": 88,
+      "surgeProbability": 0.12,
+      "backupCapable": true,
+      "status": "watch"
+    },
+    {
+      "id": "L-08",
+      "sourceId": "SS-03",
+      "targetId": "PP-01",
+      "tier": 1,
+      "lengthKm": 1.18,
+      "voltageKv": 11,
+      "lineHealthScore": 84,
+      "surgeProbability": 0.18,
+      "backupCapable": false,
+      "status": "risky"
+    },
+    {
+      "id": "L-09",
+      "sourceId": "SS-04",
+      "targetId": "PP-01",
+      "tier": 1,
+      "lengthKm": 0.52,
+      "voltageKv": 11,
+      "lineHealthScore": 89,
+      "surgeProbability": 0.11,
+      "backupCapable": true,
+      "status": "watch"
+    },
+    {
+      "id": "L-10",
+      "sourceId": "SS-02",
+      "targetId": "TR-04",
+      "tier": 2,
+      "lengthKm": 0.74,
+      "voltageKv": 11,
+      "lineHealthScore": 96,
+      "surgeProbability": 0.06,
+      "backupCapable": true,
+      "status": "healthy"
+    },
+    {
+      "id": "L-11",
+      "sourceId": "TR-04",
+      "targetId": "PP-01",
+      "tier": 1,
+      "lengthKm": 0.68,
+      "voltageKv": 11,
+      "lineHealthScore": 94,
+      "surgeProbability": 0.07,
+      "backupCapable": true,
+      "status": "healthy"
+    },
+    {
+      "id": "L-12",
+      "sourceId": "SS-01",
+      "targetId": "TR-07",
+      "tier": 2,
+      "lengthKm": 0.86,
+      "voltageKv": 11,
+      "lineHealthScore": 82,
+      "surgeProbability": 0.19,
+      "backupCapable": false,
+      "status": "risky"
+    },
+    {
+      "id": "L-13",
+      "sourceId": "TR-07",
+      "targetId": "SS-03",
+      "tier": 1,
+      "lengthKm": 1.08,
+      "voltageKv": 11,
+      "lineHealthScore": 81,
+      "surgeProbability": 0.21,
+      "backupCapable": false,
+      "status": "risky"
+    },
+    {
+      "id": "L-14",
+      "sourceId": "SS-02",
+      "targetId": "TR-09",
+      "tier": 2,
+      "lengthKm": 0.96,
+      "voltageKv": 11,
+      "lineHealthScore": 88,
+      "surgeProbability": 0.13,
+      "backupCapable": true,
+      "status": "watch"
+    },
+    {
+      "id": "L-15",
+      "sourceId": "TR-09",
+      "targetId": "SS-04",
+      "tier": 1,
+      "lengthKm": 0.92,
+      "voltageKv": 11,
+      "lineHealthScore": 87,
+      "surgeProbability": 0.15,
+      "backupCapable": true,
+      "status": "watch"
+    },
+    {
+      "id": "L-16",
+      "sourceId": "SS-01",
+      "targetId": "TR-01",
+      "tier": 2,
+      "lengthKm": 0.21,
+      "voltageKv": 11,
+      "lineHealthScore": 95,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "L-17",
+      "sourceId": "SS-01",
+      "targetId": "TR-02",
+      "tier": 2,
+      "lengthKm": 0.23,
+      "voltageKv": 11,
+      "lineHealthScore": 95,
+      "surgeProbability": 0.05,
+      "backupCapable": true,
+      "status": "healthy"
+    },
+    {
+      "id": "L-18",
+      "sourceId": "SS-01",
+      "targetId": "TR-06",
+      "tier": 2,
+      "lengthKm": 0.58,
+      "voltageKv": 11,
+      "lineHealthScore": 90,
+      "surgeProbability": 0.08,
+      "backupCapable": true,
+      "status": "watch"
+    },
+    {
+      "id": "L-19",
+      "sourceId": "SS-02",
+      "targetId": "TR-03",
+      "tier": 2,
+      "lengthKm": 0.34,
+      "voltageKv": 11,
+      "lineHealthScore": 94,
+      "surgeProbability": 0.06,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "L-20",
+      "sourceId": "SS-02",
+      "targetId": "TR-05",
+      "tier": 2,
+      "lengthKm": 0.41,
+      "voltageKv": 11,
+      "lineHealthScore": 96,
+      "surgeProbability": 0.05,
+      "backupCapable": true,
+      "status": "healthy"
+    },
+    {
+      "id": "L-21",
+      "sourceId": "SS-03",
+      "targetId": "TR-08",
+      "tier": 2,
+      "lengthKm": 0.46,
+      "voltageKv": 11,
+      "lineHealthScore": 89,
+      "surgeProbability": 0.11,
+      "backupCapable": true,
+      "status": "watch"
+    },
+    {
+      "id": "L-22",
+      "sourceId": "SS-04",
+      "targetId": "TR-10",
+      "tier": 2,
+      "lengthKm": 0.18,
+      "voltageKv": 11,
+      "lineHealthScore": 90,
+      "surgeProbability": 0.09,
+      "backupCapable": false,
+      "status": "watch"
+    },
+    {
+      "id": "L-23",
+      "sourceId": "SS-03",
+      "targetId": "TR-11",
+      "tier": 2,
+      "lengthKm": 0.29,
+      "voltageKv": 11,
+      "lineHealthScore": 88,
+      "surgeProbability": 0.12,
+      "backupCapable": true,
+      "status": "watch"
+    },
+    {
+      "id": "L-24",
+      "sourceId": "SS-02",
+      "targetId": "TR-12",
+      "tier": 2,
+      "lengthKm": 0.64,
+      "voltageKv": 11,
+      "lineHealthScore": 83,
+      "surgeProbability": 0.18,
+      "backupCapable": true,
+      "status": "risky"
+    },
+    {
+      "id": "TR-01-HS-01",
+      "sourceId": "TR-01",
+      "targetId": "HS-01",
+      "tier": 3,
+      "lengthKm": 0.035,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-01-HS-02",
+      "sourceId": "TR-01",
+      "targetId": "HS-02",
+      "tier": 3,
+      "lengthKm": 0.092,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-01-HS-03",
+      "sourceId": "TR-01",
+      "targetId": "HS-03",
+      "tier": 3,
+      "lengthKm": 0.148,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-01-HS-04",
+      "sourceId": "TR-01",
+      "targetId": "HS-04",
+      "tier": 3,
+      "lengthKm": 0.205,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-01-HS-05",
+      "sourceId": "TR-01",
+      "targetId": "HS-05",
+      "tier": 3,
+      "lengthKm": 0.262,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-02-HS-06",
+      "sourceId": "TR-02",
+      "targetId": "HS-06",
+      "tier": 3,
+      "lengthKm": 0.032,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-02-HS-07",
+      "sourceId": "TR-02",
+      "targetId": "HS-07",
+      "tier": 3,
+      "lengthKm": 0.088,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-02-HS-08",
+      "sourceId": "TR-02",
+      "targetId": "HS-08",
+      "tier": 3,
+      "lengthKm": 0.142,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-02-HS-09",
+      "sourceId": "TR-02",
+      "targetId": "HS-09",
+      "tier": 3,
+      "lengthKm": 0.201,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-02-HS-10",
+      "sourceId": "TR-02",
+      "targetId": "HS-10",
+      "tier": 3,
+      "lengthKm": 0.256,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-06-HS-11",
+      "sourceId": "TR-06",
+      "targetId": "HS-11",
+      "tier": 3,
+      "lengthKm": 0.154,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-06-HS-12",
+      "sourceId": "TR-06",
+      "targetId": "HS-12",
+      "tier": 3,
+      "lengthKm": 0.095,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-06-HS-13",
+      "sourceId": "TR-06",
+      "targetId": "HS-13",
+      "tier": 3,
+      "lengthKm": 0.042,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-06-HS-14",
+      "sourceId": "TR-06",
+      "targetId": "HS-14",
+      "tier": 3,
+      "lengthKm": 0.023,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-06-HS-15",
+      "sourceId": "TR-06",
+      "targetId": "HS-15",
+      "tier": 3,
+      "lengthKm": 0.081,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-03-HS-16",
+      "sourceId": "TR-03",
+      "targetId": "HS-16",
+      "tier": 3,
+      "lengthKm": 0.019,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-03-HS-17",
+      "sourceId": "TR-03",
+      "targetId": "HS-17",
+      "tier": 3,
+      "lengthKm": 0.057,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-03-HS-18",
+      "sourceId": "TR-03",
+      "targetId": "HS-18",
+      "tier": 3,
+      "lengthKm": 0.112,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-03-HS-19",
+      "sourceId": "TR-03",
+      "targetId": "HS-19",
+      "tier": 3,
+      "lengthKm": 0.165,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-03-HS-20",
+      "sourceId": "TR-03",
+      "targetId": "HS-20",
+      "tier": 3,
+      "lengthKm": 0.22,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-08-HS-21",
+      "sourceId": "TR-08",
+      "targetId": "HS-21",
+      "tier": 3,
+      "lengthKm": 0.221,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-08-HS-22",
+      "sourceId": "TR-08",
+      "targetId": "HS-22",
+      "tier": 3,
+      "lengthKm": 0.171,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-08-HS-23",
+      "sourceId": "TR-08",
+      "targetId": "HS-23",
+      "tier": 3,
+      "lengthKm": 0.12,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-08-HS-24",
+      "sourceId": "TR-08",
+      "targetId": "HS-24",
+      "tier": 3,
+      "lengthKm": 0.075,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-08-HS-25",
+      "sourceId": "TR-08",
+      "targetId": "HS-25",
+      "tier": 3,
+      "lengthKm": 0.025,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-05-HS-26",
+      "sourceId": "TR-05",
+      "targetId": "HS-26",
+      "tier": 3,
+      "lengthKm": 0.001,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-05-HS-27",
+      "sourceId": "TR-05",
+      "targetId": "HS-27",
+      "tier": 3,
+      "lengthKm": 0.048,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-05-HS-28",
+      "sourceId": "TR-05",
+      "targetId": "HS-28",
+      "tier": 3,
+      "lengthKm": 0.093,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-05-HS-29",
+      "sourceId": "TR-05",
+      "targetId": "HS-29",
+      "tier": 3,
+      "lengthKm": 0.14,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-05-HS-30",
+      "sourceId": "TR-05",
+      "targetId": "HS-30",
+      "tier": 3,
+      "lengthKm": 0.186,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-11-HS-31",
+      "sourceId": "TR-11",
+      "targetId": "HS-31",
+      "tier": 3,
+      "lengthKm": 0.104,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-11-HS-32",
+      "sourceId": "TR-11",
+      "targetId": "HS-32",
+      "tier": 3,
+      "lengthKm": 0.054,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-11-HS-33",
+      "sourceId": "TR-11",
+      "targetId": "HS-33",
+      "tier": 3,
+      "lengthKm": 0.003,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-11-HS-34",
+      "sourceId": "TR-11",
+      "targetId": "HS-34",
+      "tier": 3,
+      "lengthKm": 0.054,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-11-HS-35",
+      "sourceId": "TR-11",
+      "targetId": "HS-35",
+      "tier": 3,
+      "lengthKm": 0.104,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-10-HS-36",
+      "sourceId": "TR-10",
+      "targetId": "HS-36",
+      "tier": 3,
+      "lengthKm": 0.223,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-10-HS-37",
+      "sourceId": "TR-10",
+      "targetId": "HS-37",
+      "tier": 3,
+      "lengthKm": 0.176,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-10-HS-38",
+      "sourceId": "TR-10",
+      "targetId": "HS-38",
+      "tier": 3,
+      "lengthKm": 0.127,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-10-HS-39",
+      "sourceId": "TR-10",
+      "targetId": "HS-39",
+      "tier": 3,
+      "lengthKm": 0.082,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-10-HS-40",
+      "sourceId": "TR-10",
+      "targetId": "HS-40",
+      "tier": 3,
+      "lengthKm": 0.032,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-12-HS-41",
+      "sourceId": "TR-12",
+      "targetId": "HS-41",
+      "tier": 3,
+      "lengthKm": 0.109,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-12-HS-42",
+      "sourceId": "TR-12",
+      "targetId": "HS-42",
+      "tier": 3,
+      "lengthKm": 0.048,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-12-HS-43",
+      "sourceId": "TR-12",
+      "targetId": "HS-43",
+      "tier": 3,
+      "lengthKm": 0.131,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-12-HS-44",
+      "sourceId": "TR-12",
+      "targetId": "HS-44",
+      "tier": 3,
+      "lengthKm": 0.229,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-12-HS-45",
+      "sourceId": "TR-12",
+      "targetId": "HS-45",
+      "tier": 3,
+      "lengthKm": 0.335,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-07-HS-46",
+      "sourceId": "TR-07",
+      "targetId": "HS-46",
+      "tier": 3,
+      "lengthKm": 0.128,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-07-HS-47",
+      "sourceId": "TR-07",
+      "targetId": "HS-47",
+      "tier": 3,
+      "lengthKm": 0.035,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-09-HS-48",
+      "sourceId": "TR-09",
+      "targetId": "HS-48",
+      "tier": 3,
+      "lengthKm": 0.214,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-09-HS-49",
+      "sourceId": "TR-09",
+      "targetId": "HS-49",
+      "tier": 3,
+      "lengthKm": 0.106,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-09-HS-50",
+      "sourceId": "TR-09",
+      "targetId": "HS-50",
+      "tier": 3,
+      "lengthKm": 0.032,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-05-H-01",
+      "sourceId": "TR-05",
+      "targetId": "H-01",
+      "tier": 3,
+      "lengthKm": 0.045,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-08-H-02",
+      "sourceId": "TR-08",
+      "targetId": "H-02",
+      "tier": 3,
+      "lengthKm": 0.099,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-09-H-03",
+      "sourceId": "TR-09",
+      "targetId": "H-03",
+      "tier": 3,
+      "lengthKm": 0.018,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-09-I-01",
+      "sourceId": "TR-09",
+      "targetId": "I-01",
+      "tier": 3,
+      "lengthKm": 0.056,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-10-I-02",
+      "sourceId": "TR-10",
+      "targetId": "I-02",
+      "tier": 3,
+      "lengthKm": 0.07,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-11-I-03",
+      "sourceId": "TR-11",
+      "targetId": "I-03",
+      "tier": 3,
+      "lengthKm": 0.02,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-12-I-04",
+      "sourceId": "TR-12",
+      "targetId": "I-04",
+      "tier": 3,
+      "lengthKm": 0.074,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-07-W-01",
+      "sourceId": "TR-07",
+      "targetId": "W-01",
+      "tier": 3,
+      "lengthKm": 0.117,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    },
+    {
+      "id": "TR-03-CR-01",
+      "sourceId": "TR-03",
+      "targetId": "CR-01",
+      "tier": 3,
+      "lengthKm": 0.259,
+      "voltageKv": 0.415,
+      "lineHealthScore": 93,
+      "surgeProbability": 0.05,
+      "backupCapable": false,
+      "status": "healthy"
+    }
+  ],
+  "routes": [
+    {
+      "nodeIds": [
+        "BESS-01",
+        "SS-02",
+        "TR-04",
+        "PP-01"
+      ],
+      "displayRoute": "BESS -> SS-02 -> TR-04 -> Power Plant",
+      "loadStressScore": 53.75,
+      "routeLengthKm": 2.37,
+      "failureProbability": 13.77,
+      "backupAvailability": 4,
+      "stabilityScore": 92.91,
+      "voltageDropPct": 0.68,
+      "hospitalProtectionScore": 100,
+      "confidenceScore": 96,
+      "reasons": [
+        "Transformer below safe threshold",
+        "Hospital backup preserved",
+        "Voltage stability strongest",
+        "Alternate fallback available",
+        "Strongest topology stability",
+        "Shortest safe restoration distance"
+      ],
+      "id": "path-a",
+      "label": "Path A",
+      "role": "best"
+    },
+    {
+      "nodeIds": [
+        "BESS-01",
+        "SS-01",
+        "SS-02",
+        "TR-04",
+        "PP-01"
+      ],
+      "displayRoute": "BESS -> SS-01 -> SS-02 -> TR-04 -> Power Plant",
+      "loadStressScore": 53.75,
+      "routeLengthKm": 2.92,
+      "failureProbability": 15.51,
+      "backupAvailability": 5,
+      "stabilityScore": 90.86,
+      "voltageDropPct": 0.72,
+      "hospitalProtectionScore": 100,
+      "confidenceScore": 93.11,
+      "reasons": [
+        "Transformer below safe threshold",
+        "Hospital backup preserved",
+        "Voltage stability strongest",
+        "Alternate fallback available",
+        "Strongest topology stability"
+      ],
+      "id": "path-b",
+      "label": "Path B",
+      "role": "backup"
+    },
+    {
+      "nodeIds": [
+        "BESS-01",
+        "SS-01",
+        "SS-03",
+        "SS-02",
+        "TR-04",
+        "PP-01"
+      ],
+      "displayRoute": "BESS -> SS-01 -> SS-03 -> SS-02 -> TR-04 -> Power Plant",
+      "loadStressScore": 53.75,
+      "routeLengthKm": 4.51,
+      "failureProbability": 18.07,
+      "backupAvailability": 6,
+      "stabilityScore": 87.14,
+      "voltageDropPct": 0.9,
+      "hospitalProtectionScore": 100,
+      "confidenceScore": 84.09,
+      "reasons": [
+        "Transformer below safe threshold",
+        "Hospital backup preserved",
+        "Voltage stability strongest",
+        "Alternate fallback available"
+      ],
+      "id": "path-c",
+      "label": "Path C",
+      "role": "risky"
+    }
+  ]
+}

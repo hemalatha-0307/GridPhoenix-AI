@@ -1,0 +1,20 @@
+{
+  "app\\power-intelligence\\page.tsx -> @/components/fusion-ui/pages/Home.jsx": {
+    "id": "app\\power-intelligence\\page.tsx -> @/components/fusion-ui/pages/Home.jsx",
+    "files": [
+      "static/chunks/_app-pages-browser_components_fusion-ui_pages_Home_jsx.js"
+    ]
+  },
+  "components\\grid-map-workspace.tsx -> @/components/grid-map-canvas": {
+    "id": "components\\grid-map-workspace.tsx -> @/components/grid-map-canvas",
+    "files": [
+      "static/chunks/_app-pages-browser_components_grid-map-canvas_tsx.js"
+    ]
+  },
+  "node_modules\\next\\dist\\client\\dev\\hot-reloader\\app\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts": {
+    "id": "node_modules\\next\\dist\\client\\dev\\hot-reloader\\app\\use-websocket.js -> @vercel/turbopack-ecmascript-runtime/browser/dev/hmr-client/hmr-client.ts",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_next_dist_client_dev_noop-turbopack-hmr_js.js"
+    ]
+  }
+}
