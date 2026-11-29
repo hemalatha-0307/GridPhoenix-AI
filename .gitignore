@@ -1,1 +1,22 @@
-node_modules/ 
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+*.tsbuildinfo
+
+# Logs
+*.log
+*.err
+logs/
+
+# Secrets (copy .env.example and fill in your own values)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
