@@ -29,6 +29,14 @@ GridPhoenix models a recovery zone as a **graph**: batteries, power plants, subs
 
 The Command Center and Grid Topology pages run on the graph and route-scoring engine. The Power Intelligence dashboard runs on a simulated live feed, and the forecasting and reinforcement learning models run as separate Python services behind the Express API.
 
+## 📸 Screenshots
+
+<p align="center"><b>Command Center: the chosen restoration path and why it was picked</b><br/><img src="docs/screenshots/1_command_center.jpg" alt="Command Center" width="100%"/></p>
+
+| Grid Topology | Power Intelligence |
+|---|---|
+| ![Grid Topology map with restoration paths](docs/screenshots/2_grid_topology.jpg) | ![Power Intelligence dashboard with BESS state and demand forecast](docs/screenshots/3_power_intelligence.jpg) |
+
 ## 🏗️ Architecture
 
 ```mermaid
