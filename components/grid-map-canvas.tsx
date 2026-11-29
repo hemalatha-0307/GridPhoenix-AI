@@ -84,8 +84,10 @@ export function GridMapCanvas({
       <ZoomControl position="bottomright" />
 
       <TileLayer
-        attribution="&copy; OpenStreetMap contributors &copy; CARTO"
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+        attribution="&copy; OpenStreetMap contributors"
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        className="grid-map-tiles"
+        maxZoom={19}
       />
 
       <Pane name="network" style={{ zIndex: 340 }}>

@@ -90,3 +90,8 @@ a {
   border: 1px solid rgba(148, 163, 184, 0.18);
   background: rgba(248, 250, 252, 0.92);
 }
+
+/* Soft grey basemap so grid assets and routes stand out */
+.grid-map-tiles {
+  filter: grayscale(1) brightness(1.06) contrast(0.85);
+}
