@@ -6,9 +6,9 @@ import { Activity, GitBranch, ShieldCheck, Sparkles, TriangleAlert, Zap } from "
 import { useEffect, useMemo, useState } from "react";
 import { gridNodes, gridStats } from "@/lib/grid-data";
 
-const PRODUCT_NAME = "GridCore";
+const PRODUCT_NAME = "GridPhoenix";
 
-const NAV_ITEMS = [
+const NAV_ITEMS: Array<{ label: string; href: string } | { label: string }> = [
   { label: "Command Center", href: "/" },
   { label: "Grid Topology", href: "/grid-topology" },
   { label: "Power Intelligence", href: "/power-intelligence" }

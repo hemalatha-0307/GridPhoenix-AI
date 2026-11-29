@@ -275,16 +275,12 @@ function deriveTransformerLoads(config: RecoveryZoneConfig) {
     const capacityKva = transformer.capacity_kva || 1.0;
     const loadPercentage = round2((currentLoadKva / capacityKva) * 100);
     const currentAmp = Math.round((currentLoadKva * 1000) / (Math.sqrt(3) * 415));
-    const voltageStability = deriveVoltageStability(loadPercentage, transformer.voltage_stability, transformer.safe_loading_threshold_pct, transformer.critical_loading_threshold_pct);
+    const voltageStability = deriveVoltageStability(loadPercentage, transformer.voltage_stability);
     const riskStatus = deriveRiskStatus(
       loadPercentage,
-      transformer.safe_loading_threshold_pct,
-      transformer.critical_loading_threshold_pct,
       transformer.health_score,
       transformer.fault_history,
-      transformer.surge_risk,
-      transformer.maintenance_risk,
-      voltageStability
+      transformer.surge_risk
     );
 
     return {

@@ -25,9 +25,9 @@ export default function Header() {
           </div>
           <div className="flex flex-col leading-none">
             <span className="font-inter font-extrabold text-base tracking-tight text-gray-800">
-              energy<span className="text-blue-500">grid</span>
+              Grid<span className="text-blue-500">Phoenix</span>
             </span>
-            <span className="font-inter text-[10px] text-gray-500 tracking-widest uppercase">collective</span>
+            <span className="font-inter text-[10px] text-gray-500 tracking-widest uppercase">power intelligence</span>
           </div>
         </motion.div>
 
